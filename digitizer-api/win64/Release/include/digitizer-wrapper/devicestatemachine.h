@@ -5,6 +5,7 @@
 #include <QString>
 #include <QStateMachine>
 #include <QTimer>
+#include <QVariantList>
 
 namespace device
 {
@@ -14,11 +15,13 @@ enum DeviceStateFlag
     Disconnect                = 0b00000000,
     TryingToConnectDisconnect = 0b00000001,    // 1 = if disconnected - able to connect, if connected - able to disconnect | 0 - connected or disconnected stable state
     Connected                 = 0b00000010,    // 1 = connected | 0 = disconnected
-    HasConnectionError        = 0b00000100,    // 1 = has error message while connect/disconnect | 0 - has no errors
+    HasError                  = 0b00000100,    // 1 = last operation failed, details in stateChanged errorInfo | 0 - no errors
     TryingToStartStopMeasure  = 0b00001000,    // 1 = if not measuring - able to start measure, if measuring - able to stop measuring | 0 - measuring or stopped stable state
     Measuring                 = 0b00010000,    // 1 = measuring | 0 = stopped
     StartFirmwareUpload       = 0b00100000,    // 1 = firmware upload started
-    FinishFirmwareUpload      = 0b01000000     // 1 = firmware upload finished
+    ConnectionLost            = 0b01000000,    // 1 = connection lost (device kept, waiting for rediscovery)
+    ConnectionUnstable        = 0b10000000,    // 1 = link reported unstable (only while connected)
+    ExpectingDisconnect       = 0b100000000    // 1 = reboot/forget sent, next connection loss is expected
 };
 
 class DeviceStateMachine : public QStateMachine
@@ -34,7 +37,8 @@ class DeviceStateMachine : public QStateMachine
         TryingToMeasure,
         Measuring,
         TryingToStop,
-        Uploading
+        Uploading,
+        ConnectionLost
     };
 
   signals:
@@ -55,9 +59,11 @@ class DeviceStateMachine : public QStateMachine
     void eventStopMeasureError();
     void eventFirmwareUploadSuccess();
     void eventFirmwareUploadError();
+    void eventConnectionLost();
+    void eventRediscovered();
 
     // outside API
-    void stateChanged(QFlags<DeviceStateFlag>);
+    void stateChanged(QFlags<DeviceStateFlag> flags, const QVariantList &errorInfo);
     void deviceCommandEmit(network::NETWORK_DEVICE_COMMAND command, QVariantList parameters);
 
   public:
@@ -69,6 +75,7 @@ class DeviceStateMachine : public QStateMachine
   public slots:
     void onDeviceNetworkEvent(network::NETWORK_DEVICE_EVENT event, const QVariantList &parameters);
     void onDeviceCommandReceived(network::NETWORK_DEVICE_COMMAND command, QVariantList parameters);
+    void onRediscovered();
 
   private:
     void setupStates();
@@ -77,6 +84,11 @@ class DeviceStateMachine : public QStateMachine
 
     void buildState(State state);
     void buildTransition(State stateFrom, State stateTo, void (DeviceStateMachine::*signal)()) const;
+
+    void emitStateChanged();
+    void setConnectionUnstable(bool unstable);
+    void setError(network::NETWORK_DEVICE_EVENT event, const QVariantList &parameters);
+    void clearError();
 
   private:
     [[nodiscard]] QString activeStateName() const;
@@ -96,6 +108,7 @@ class DeviceStateMachine : public QStateMachine
 
     std::map<State, QState *> m_states{};
     QFlags<DeviceStateFlag> m_stateFlags{};
+    QVariantList m_errorInfo{};
 };
 
 } // namespace device

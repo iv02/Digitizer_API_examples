@@ -89,11 +89,17 @@ List<String> parseNotifyChatIds(String rawIds, String defaultChatId) {
 }
 
 String selectTelegramSticker(String status, def env) {
-    String raw = status == 'success'
+    Map<String, List<String>> stickers = [:]
+
+    String configured = status == 'success'
         ? (env.TELEGRAM_SUCCESS_STICKER_IDS ?: '').toString()
         : (env.TELEGRAM_FAILURE_STICKER_IDS ?: '').toString()
-    List<String> stickers = raw.split(',').collect { it.trim() }.findAll { it }
-    if (stickers.isEmpty()) {
+    if (configured.trim()) {
+        stickers = [(status): configured.split(',').collect { it.trim() }.findAll { it }]
+    }
+
+    List<String> variants = stickers[status] ?: []
+    if (variants.isEmpty()) {
         return ''
     }
 
@@ -103,124 +109,87 @@ String selectTelegramSticker(String status, def env) {
     } catch (Exception ignored) {
         buildNumber = 0
     }
-    return stickers[Math.abs(buildNumber) % stickers.size()]
+    return variants[Math.abs(buildNumber) % variants.size()]
 }
 
 void sendTelegramNotification(def steps, def env, String stickerStatus, String msgText) {
-    int apiStatus = steps.sh(returnStatus: true, script: '''#!/bin/bash
-set -u
+    String fallbackDefaultChatId = '973194221'
+    String defaultChatId = sanitizeChatId(env.DEFAULT_TELEGRAM_CHAT_ID ?: fallbackDefaultChatId)
 
-for attempt in 1 2 3; do
-  if curl -fsSI --connect-timeout 10 --max-time 20 \
-    --socks5-hostname 127.0.0.1:1080 https://api.telegram.org/ >/dev/null; then
-    exit 0
-  fi
-
-  if [ "${attempt}" -lt 3 ]; then
-    echo "WARN: Telegram API availability check failed (attempt ${attempt}/3); retrying in 60 seconds..."
-    sleep 60
-  fi
-done
-
-exit 1
-''')
-    if (apiStatus != 0) {
-        steps.echo "WARN: Telegram API is unavailable through SOCKS5 proxy (exit=${apiStatus}); notification skipped."
-        return
-    }
-
-    String fallbackChatId = '973194221'
-    String defaultChatId = sanitizeChatId(env.DEFAULT_TELEGRAM_CHAT_ID ?: fallbackChatId)
     List<String> authorKeys = collectAuthorKeys(env)
-    String authorChatId = resolveTelegramChatId(env.TELEGRAM_CHAT_MAP, defaultChatId, authorKeys)
-    List<String> chatIds = parseNotifyChatIds("${authorChatId},${defaultChatId}", defaultChatId)
+    String resolvedAuthorChatId = sanitizeChatId(resolveTelegramChatId(env.TELEGRAM_CHAT_MAP, defaultChatId, authorKeys))
+    if (!resolvedAuthorChatId) {
+        resolvedAuthorChatId = defaultChatId
+    }
+    if (!resolvedAuthorChatId) {
+        resolvedAuthorChatId = fallbackDefaultChatId
+    }
+    List<String> chatIds = parseNotifyChatIds("${resolvedAuthorChatId},${defaultChatId}", defaultChatId)
     if (chatIds.isEmpty()) {
         steps.echo 'WARN: Telegram notification skipped: no target chat IDs resolved.'
         return
     }
+    steps.echo "Telegram delivery targets: authorKeys='${authorKeys.join(' | ')}', resolved='${resolvedAuthorChatId}', recipients='${chatIds.join(',')}'"
 
     String stickerId = selectTelegramSticker(stickerStatus, env)
-    List<String> credentialIds = []
-    for (String rawId : (env.TELEGRAM_CREDENTIAL_IDS ?: env.TELEGRAM_CREDENTIAL_ID ?: '').split(',')) {
-        if (rawId?.trim()) {
-            credentialIds.add(rawId.trim())
-        }
-    }
 
-    def deliver = {
-        steps.withEnv([
-            "TG_CHAT_IDS=${chatIds.join(',')}",
-            "TG_STICKER_ID=${stickerId}",
-            "TG_MESSAGE=${msgText}"
+    try {
+        steps.withCredentials([
+            [$class: 'StringBinding', credentialsId: 'telegram-digitizer-ci-bot-token', variable: 'TG_TOKEN'],
+            [$class: 'StringBinding', credentialsId: 'telegram-socks5-proxy', variable: 'TG_SOCKS5_PROXY'],
+            [$class: 'StringBinding', credentialsId: 'telegram-notification-script', variable: 'TG_NOTIFY_SCRIPT']
         ]) {
-            int sendStatus = steps.sh(returnStatus: true, script: '''#!/bin/bash
+            steps.withEnv([
+                "TG_CHAT_IDS=${chatIds.join(',')}",
+                "TG_STICKER_ID=${stickerId}",
+                "TG_MESSAGE=${msgText}"
+            ]) {
+                int sendStatus = steps.sh(label: 'Verify Telegram delivery', returnStatus: true, script: '''#!/bin/bash
 set -euo pipefail
-
-if [ -z "${TG_TOKEN:-}" ]; then
-  echo "ERROR: TG_TOKEN is empty"
-  exit 1
+set +x
+echo "Checking telegram-notification-script."
+: "${TG_NOTIFY_SCRIPT:?Telegram notification script is empty}"
+script="${TG_NOTIFY_SCRIPT//$'\\r'/}"
+if [[ "$script" == '#!'* && "$script" != *$'\\n'* ]]; then
+    echo "ERROR: The script was flattened into a shebang line. Use telegram-notification-oneline.txt." >&2
+    exit 1
 fi
-
-send_with_retry() {
-  local endpoint="$1"
-  shift
-  local attempt
-
-  for attempt in 1 2 3; do
-    if curl -fsS --connect-timeout 5 --max-time 20 \
-      --socks5-hostname 127.0.0.1:1080 -X POST "${endpoint}" "$@"; then
-      return 0
-    fi
-
-    if [ "${attempt}" -lt 3 ]; then
-      echo "WARN: Telegram request failed (attempt ${attempt}/3); retrying in 60 seconds..."
-      sleep 60
-    fi
-  done
-  return 1
-}
-
-send_failed=0
-for chat_id in ${TG_CHAT_IDS//,/ }; do
-  if [ -n "${TG_STICKER_ID:-}" ]; then
-    send_with_retry "https://api.telegram.org/bot${TG_TOKEN}/sendSticker" \
-      --data-urlencode "chat_id=${chat_id}" \
-      --data-urlencode "sticker=${TG_STICKER_ID}" || send_failed=1
-  fi
-
-  send_with_retry "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
-    --data-urlencode "chat_id=${chat_id}" \
-    --data-urlencode "text=${TG_MESSAGE}" || send_failed=1
+if [[ "$script" != *'Telegram accepted sendMessage: chat_id='* ]]; then
+    echo "ERROR: telegram-notification-script lacks the receipt output from telegram-notification.sh." >&2
+    exit 1
+fi
+IFS=, read -r -a recipients <<< "${TG_CHAT_IDS:?Telegram recipient list is empty}"
+status=0
+for chat in "${recipients[@]}"; do
+    TG_CHAT_IDS="$chat" /bin/bash -s <<< "$script" | awk -v chat="$chat" '
+        $0 == "Telegram notification script started." { print; fflush() }
+        NF == 5 && $1 == "Telegram" && $2 == "accepted" && $3 == "sendMessage:" &&
+            $4 ~ /^chat_id=-?[0-9]+$/ && ($4 == ("chat_id=" chat) || chat ~ /^@/) &&
+            $5 ~ /^message_id=[1-9][0-9]*$/ {
+            print
+            fflush()
+            confirmed = 1
+        }
+        END {
+            if (!confirmed) {
+                print "ERROR: No sendMessage receipt for chat " chat "." > "/dev/stderr"
+                exit 1
+            }
+        }
+    ' || status=1
 done
-
-exit "${send_failed}"
+exit "$status"
 ''')
-            if (sendStatus != 0) {
-                steps.echo "WARN: Telegram notification delivery had failures (exit=${sendStatus})."
+                if (sendStatus != 0) {
+                    steps.unstable("Telegram notification delivery had failures (exit=${sendStatus}).")
+                } else if (stickerStatus != 'success') {
+                    env.TELEGRAM_FAILURE_NOTIFIED = 'true'
+                }
             }
         }
+    } catch (hudson.AbortException ex) {
+        steps.unstable("Telegram notification could not run. Check the token, proxy and script credentials (${ex.getClass().getSimpleName()}).")
     }
-
-    for (String credentialId : credentialIds) {
-        try {
-            steps.withCredentials([[$class: 'StringBinding', credentialsId: credentialId, variable: 'TG_TOKEN']]) {
-                deliver()
-            }
-            return
-        } catch (Exception ex) {
-            steps.echo "WARN: Telegram credential '${credentialId}' is unavailable: ${ex.getClass().getSimpleName()}"
-        }
-    }
-
-    String envToken = (env.TELEGRAM_BOT_TOKEN ?: '').trim()
-    if (envToken) {
-        steps.withEnv(["TG_TOKEN=${envToken}"]) {
-            deliver()
-        }
-        return
-    }
-
-    steps.echo "WARN: Telegram notification skipped: no usable token found (tried credentials: ${credentialIds.join(', ')})."
 }
 
 def msvc(String command) {
@@ -261,9 +230,6 @@ pipeline {
         TELEGRAM_CHAT_MAP = credentials('telegram_chat_map')
         TELEGRAM_SUCCESS_STICKER_IDS = credentials('telegram_success_sticker_ids')
         TELEGRAM_FAILURE_STICKER_IDS = credentials('telegram_failure_sticker_ids')
-        TELEGRAM_CREDENTIAL_ID = 'telegram-digitizer-ci-bot-token'
-        TELEGRAM_CREDENTIAL_IDS = 'telegram-digitizer-ci-bot-token,telegram-bot-token'
-        TELEGRAM_BOT_TOKEN = ''
         NOTIFY_CHAT_ID = ''
         NOTIFY_CHAT_IDS = ''
     }
@@ -289,10 +255,60 @@ pipeline {
             }
         }
 
-        stage('Checkout examples') {
+        stage('PR preflight') {
             agent { label "${VM_AGENT_LABEL}" }
-            steps {
-                checkout scm
+            stages {
+                stage('Checkout examples') {
+                    steps {
+                        checkout scm
+                    }
+                }
+                stage('Check clang-format') {
+                    when { expression { env.CHANGE_ID || env.ghprbPullId || env.CHANGE_TARGET || env.ghprbTargetBranch } }
+                    steps {
+                        script {
+                            String target = env.CHANGE_TARGET ?: env.ghprbTargetBranch
+                            if (!target) {
+                                error('Cannot check formatting without the PR target branch.')
+                            }
+                            withEnv(["FORMAT_TARGET=${target}"]) {
+                                def fetchTarget = {
+                                    sh '''#!/bin/bash
+set -eu
+git check-ref-format "refs/heads/${FORMAT_TARGET}"
+depth=()
+if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+    depth+=(--unshallow)
+fi
+git fetch --no-tags "${depth[@]}" origin "+refs/heads/${FORMAT_TARGET}:refs/remotes/origin/${FORMAT_TARGET}"
+'''
+                                }
+                                def credentialsId = scm.userRemoteConfigs[0].credentialsId
+                                if (credentialsId) {
+                                    withCredentials([gitUsernamePassword(credentialsId: credentialsId, gitToolName: 'Default')]) {
+                                        fetchTarget()
+                                    }
+                                } else {
+                                    fetchTarget()
+                                }
+                                sh 'python3 check-clang-format.py "refs/remotes/origin/${FORMAT_TARGET}"'
+                            }
+                        }
+                    }
+                    post {
+                        failure {
+                            script {
+                                sendTelegramNotification(this, env, 'format-failed', """❌ Digitizer_API_examples clang-format check failed
+PR: ${env.CHANGE_ID ?: 'n/a'}
+Source: ${env.CHANGE_BRANCH ?: env.BRANCH_NAME ?: 'n/a'}
+Target: ${env.CHANGE_TARGET ?: 'n/a'}
+Job: ${env.JOB_NAME}
+Build: #${env.BUILD_NUMBER}
+""")
+                            }
+                        }
+                    }
+                }
             }
         }
 
@@ -424,9 +440,16 @@ done
                 }
 
                 stage('Windows Debug + Release') {
+                    agent { label "${WINDOWS_AGENT_LABEL}" }
+                    environment {
+                        // Keep the compiler cache outside the disposable source workspace.
+                        CCACHE_DIR = 'C:\\digitizer-api-examples-ci\\ccache'
+                        CCACHE_MAXSIZE = '20GiB'
+                        // MSVC /showIncludes avoids a separate preprocessing pass on misses.
+                        CCACHE_DEPEND = 'true'
+                    }
                     stages {
                         stage('Build examples on Windows') {
-                            agent { label "${WINDOWS_AGENT_LABEL}" }
                             steps {
                                 script {
                                     ws("${env.EXAMPLES_CI_ROOT}\\Digitizer_API_examples") {
@@ -448,6 +471,7 @@ mkdir "%INSTALL_ROOT%"
 for %%C in (Debug Release) do (
   if /I "%%C"=="Debug" (set "LOWER=debug") else (set "LOWER=release")
   set "BUILD_DIR=build-%%C"
+  set "CCACHE_STATSLOG=%REPO%\\!BUILD_DIR!\\ccache-stats.log"
   set "INSTALL_PREFIX=%INSTALL_ROOT%\\%%C"
   set "QT_PREFIX=%LIBS_ROOT%\\qt\\!LOWER!"
   set "GRPC_PREFIX=%LIBS_ROOT%\\grpc\\!LOWER!"
@@ -474,12 +498,22 @@ for %%C in (Debug Release) do (
     -DCMAKE_AUTOUIC_EXECUTABLE="!QT_TOOLS!\\bin\\uic.exe" ^
     "-DCMAKE_CONFIGURATION_TYPES=%%C"
   if errorlevel 1 exit /b !ERRORLEVEL!
+  set "CCACHE_EXE="
+  for /f "tokens=1,* delims==" %%K in ('findstr /b "DIGITIZER_API_CCACHE_EXECUTABLE:FILEPATH=" "!BUILD_DIR!\\CMakeCache.txt"') do set "CCACHE_EXE=%%L"
+  echo [ccache] %%C: cache=%CCACHE_DIR%, max size=%CCACHE_MAXSIZE%, depend=%CCACHE_DEPEND%
   cmake --build "!BUILD_DIR!" --config %%C --parallel %WINDOWS_JOBS%
-  if errorlevel 1 exit /b !ERRORLEVEL!
+  set "BUILD_STATUS=!ERRORLEVEL!"
+  if defined CCACHE_EXE (
+    echo [ccache] %%C build statistics:
+    "!CCACHE_EXE!" --show-log-stats --verbose
+    "!CCACHE_EXE!" --show-stats
+  )
+  if not "!BUILD_STATUS!"=="0" exit /b !BUILD_STATUS!
   cmake --install "!BUILD_DIR!" --config %%C
   if errorlevel 1 exit /b !ERRORLEVEL!
 )
 endlocal
+exit /b 0
 '''
                                     }
                                 }
@@ -496,7 +530,6 @@ endlocal
                         }
 
                         stage('Run Windows tests') {
-                            agent { label "${WINDOWS_AGENT_LABEL}" }
                             steps {
                                 script {
                                     ws("${env.EXAMPLES_CI_ROOT}\\Digitizer_API_examples") {
@@ -542,6 +575,15 @@ exit /b !TEST_RC!
     }
 
     post {
+        failure {
+            script {
+                if (env.TELEGRAM_FAILURE_NOTIFIED != 'true') {
+                    node("${env.VM_AGENT_LABEL}") {
+                        sendTelegramNotification(this, env, 'pipeline-failed', "Digitizer_API_examples PR pipeline failed\nPR: ${env.CHANGE_ID ?: 'n/a'}\nSource: ${env.CHANGE_BRANCH ?: env.BRANCH_NAME ?: 'n/a'}\nTarget: ${env.CHANGE_TARGET ?: 'n/a'}\nJob: ${env.JOB_NAME}\nBuild: #${env.BUILD_NUMBER}\nLog: ${env.BUILD_URL}console")
+                    }
+                }
+            }
+        }
         success {
             script {
                 node("${env.VM_AGENT_LABEL}") {

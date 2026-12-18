@@ -8,6 +8,7 @@
 #include "networkenums.h"
 #include "threaded.h"
 
+#include <QJsonDocument>
 #include <QObject>
 #include <QSharedPointer>
 #include <QTcpServer>
@@ -16,6 +17,7 @@
 #include <chrono>
 #include <deque>
 #include <map>
+#include <memory>
 #include <vector>
 
 class DiscoverBroadcastMessage;
@@ -32,12 +34,15 @@ namespace network
 {
 class MeasurementDataPipeline;
 class EventPacket;
+struct TelemetryNetworkPacket;
 
 class NetworkWorker final : public QObject
 {
     Q_OBJECT
 
   signals:
+    void telemetryReceived(quint32 deviceId, const QJsonDocument &user) const;
+    void developerTelemetryReceived(quint32 deviceId, const QString &developer) const;
     void deviceNetworkEvent(int64_t id, NETWORK_DEVICE_EVENT event, QVariantList parameters) const;
     void dataReceivedEvent(client::DataSource source, QSharedPointer<EventPacket> info, QSharedPointer<EventPacket> waveform) const;
     void dataReceivedBatch(client::DataSource source, const QSharedPointer<QVector<EventData>> &batch) const;
@@ -48,8 +53,10 @@ class NetworkWorker final : public QObject
     ~NetworkWorker() override;
 
     void sendCommand(int64_t id, NETWORK_DEVICE_COMMAND command, const QVariantList &parameters);
+    void resetDeviceNetworkSettings(uint32_t deviceId);
 
   private slots:
+    void onTelemetryReceived(const network::TelemetryNetworkPacket &packet) const;
     void onConnectionLost(int64_t id) noexcept;
     void onDiscoverLostTimeout() noexcept;
     void onEventGroupsReady(const std::vector<EventGroup> &groups) const;
@@ -65,6 +72,7 @@ class NetworkWorker final : public QObject
 
   private:
     QUdpSocket *m_discover{nullptr};
+    QUdpSocket *m_emergency{nullptr};
     std::map<int64_t, std::unique_ptr<QTcpServer>> m_dataServers{};
 
     QUuid m_softwareId{};

@@ -16,6 +16,8 @@ class NetworkMediator : public QObject
     NetworkMediator(QObject *parent = nullptr);
 
   signals:
+    void telemetryReceived(quint32 deviceId, const QJsonDocument &user) const;
+    void developerTelemetryReceived(quint32 deviceId, const QString &developer) const;
     void deviceNetworkEvent(int64_t id, NETWORK_DEVICE_EVENT event, QVariantList parameters) const;
     void dataReceivedEvent(client::DataSource source, QSharedPointer<EventPacket> info, QSharedPointer<EventPacket> waveform) const;
     void dataReceivedBatch(client::DataSource source, const QSharedPointer<QVector<EventData>> &batch) const;

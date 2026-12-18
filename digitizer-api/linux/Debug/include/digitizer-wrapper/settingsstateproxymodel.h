@@ -51,6 +51,7 @@ class SettingsStateProxyModel : public QIdentityProxyModel, public IAbstractSett
     void setSettingsValues(const QJsonObject &values) override;
     QVariantList getSettings(FirmwareSettingsType type = FirmwareSettingsType::Default) const override;
     QJsonObject getCurrentSettingsObject() override;
+    QVariantMap getCurrentSettingsMap() override;
 
   private:
     void stateCheck();

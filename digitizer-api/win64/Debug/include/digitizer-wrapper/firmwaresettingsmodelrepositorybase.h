@@ -30,8 +30,8 @@ class FirmwareSettingsModelRepositoryBase : public QObject
     ~FirmwareSettingsModelRepositoryBase() override = default;
 
     void setDeviceManager(DeviceManagerBase *deviceManager);
-    void setFirmwareSchema(int64_t id, const QString &schema);
-    void setFirmwareValues(int64_t id, const QString &values) const;
+    bool setFirmwareSchema(int64_t id, const QString &schema);
+    bool setFirmwareValues(int64_t id, const QString &values) const;
 
     [[nodiscard]] QStringList getModelList(int64_t id) const;
     [[nodiscard]] QSharedPointer<client::IAbstractSettingsModel> getFirmwareSettingModel(int64_t id, const QString &tabName);

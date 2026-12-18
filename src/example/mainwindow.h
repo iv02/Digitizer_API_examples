@@ -1,7 +1,7 @@
 #pragma once
 
-#include <QMainWindow>
 #include "frameparse/packetwrappers/eventdata.h"
+#include <QMainWindow>
 
 class QTimer;
 
@@ -28,6 +28,7 @@ class MainWindow : public QMainWindow
     void onUpdateTimer();
 
   private:
+    void handleEvent(const network::EventData &event);
     void setupUi();
     void setupConnections();
     void setStyle();
@@ -37,7 +38,7 @@ class MainWindow : public QMainWindow
     SettingsPanel *m_settingsPanel;
     WaveformSpectrumWidget *m_waveformSpectrumWidget;
     DataTableWidget *m_dataTableWidget;
-    
+
     QTimer *m_updateTimer;
     network::EventData m_pendingEventData;
     bool m_hasPendingData;

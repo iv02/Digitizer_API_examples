@@ -31,8 +31,9 @@ class Device : public QObject
     Q_OBJECT
 
   signals:
-    void deviceStateChanged(int64_t id, QFlags<DeviceStateFlag> flags, const QVariantList &settings);
+    void deviceStateChanged(int64_t id, QFlags<DeviceStateFlag> flags, const QVariantList &settings, const QVariantList &errorInfo);
     void deviceCommandEmit(int64_t id, network::NETWORK_DEVICE_COMMAND command, QVariantList parameters);
+    void deviceErrorChanged(int64_t id, uint32_t code, const QString &text);
 
   public:
     Device(QObject *parent = nullptr);
@@ -45,6 +46,7 @@ class Device : public QObject
     ~Device() override = default;
 
     void initializeStateMachine();
+    void onRediscovered(const Device &fresh);
 
     //[CONNECTION]
     [[nodiscard]] QString getIpv4() const;
@@ -78,8 +80,14 @@ class Device : public QObject
     [[nodiscard]] QString getDescription() const;
     void setDescription(const QString &description);
 
+    [[nodiscard]] QString getAlias() const;
+    void setAlias(const QString &alias);
+
     [[nodiscard]] QString deviceErrorText() const;
+    [[nodiscard]] uint32_t deviceErrorCode() const;
     void setDeviceError(uint32_t errorCode, const QString &errorDescription);
+
+    [[nodiscard]] bool isConnectionUnstable() const;
 
     //[FIRMWARE SETTINGS]
     [[nodiscard]] QString getFirmwareSettingsSchema() const;
@@ -105,7 +113,7 @@ class Device : public QObject
     [[nodiscard]] QFlags<DeviceStateFlag> stateFlags() const;
 
   private:
-    void handleStateChanged(QFlags<DeviceStateFlag> flags);
+    void handleStateChanged(QFlags<DeviceStateFlag> flags, const QVariantList &errorInfo);
     void handleDeviceCommandEmit(network::NETWORK_DEVICE_COMMAND command, QVariantList parameters);
 
     struct
@@ -124,9 +132,15 @@ class Device : public QObject
         QString armFirmwareVersion;
         QString name;
         QString description;
-        uint32_t errorCode{0};
-        QString errorDescription;
     } m_info{};
+
+    struct
+    {
+        uint32_t code{0};
+        QString description;
+    } m_error{};
+
+    QString m_alias{};
 
     struct
     {

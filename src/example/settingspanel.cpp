@@ -6,6 +6,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QSignalBlocker>
 #include <QTextEdit>
 #include <QVBoxLayout>
 
@@ -17,26 +18,17 @@ SettingsPanel::SettingsPanel(DigitizerInteractor *interactor, QWidget *parent) :
     setupConnections();
 }
 
-void SettingsPanel::showSettings(int64_t deviceId, const QString &fwTypeName)
+void SettingsPanel::showSettings(int64_t deviceId)
 {
-    m_currentDeviceId = deviceId;
+    if (deviceId == m_currentDeviceId)
+        return;
     if (deviceId < 0)
     {
         hideSettings();
         return;
     }
-
-    updateChannelComboBox();
-
-    if (!fwTypeName.isEmpty())
-    {
-        int index = m_fwTypeComboBox->findText(fwTypeName);
-        if (index >= 0)
-        {
-            m_fwTypeComboBox->setCurrentIndex(index);
-            m_currentFwTypeName = fwTypeName;
-        }
-    }
+    m_currentDeviceId = deviceId;
+    refreshFwTypeButtons();
 }
 
 void SettingsPanel::hideSettings()
@@ -51,12 +43,12 @@ void SettingsPanel::hideSettings()
 void SettingsPanel::setupUi()
 {
     m_mainLayout = new QVBoxLayout(this);
-    
+
     auto historyLabel = new QLabel("История команд:", this);
     m_historyTextEdit = new QTextEdit(this);
     m_historyTextEdit->setReadOnly(true);
     m_historyTextEdit->setMinimumHeight(200);
-    
+
     auto fwTypeLayout = new QHBoxLayout();
     auto fwTypeLabel = new QLabel("Тип прошивки:", this);
     m_fwTypeComboBox = new QComboBox(this);
@@ -66,12 +58,13 @@ void SettingsPanel::setupUi()
     fwTypeLayout->addWidget(m_fwTypeComboBox);
     fwTypeLayout->addWidget(m_refreshFwTypeButton);
     fwTypeLayout->addStretch();
-    
+
     auto inputLayout = new QHBoxLayout();
     auto nameLabel = new QLabel("Имя настройки:", this);
     m_settingNameEdit = new QLineEdit(this);
     auto valueLabel = new QLabel("Значение:", this);
     m_settingValueEdit = new QLineEdit(this);
+    m_settingValueEdit->setToolTip(tr("Для HEX-регистра введите шестнадцатеричное значение, например 0xFF."));
     auto channelLabel = new QLabel("Канал:", this);
     m_channelComboBox = new QComboBox(this);
     m_channelComboBox->setMinimumWidth(120);
@@ -81,7 +74,7 @@ void SettingsPanel::setupUi()
     inputLayout->addWidget(m_settingValueEdit);
     inputLayout->addWidget(channelLabel);
     inputLayout->addWidget(m_channelComboBox);
-    
+
     auto buttonsLayout = new QHBoxLayout();
     m_setButton = new QPushButton("Set", this);
     m_getButton = new QPushButton("Get", this);
@@ -90,14 +83,14 @@ void SettingsPanel::setupUi()
     buttonsLayout->addWidget(m_getButton);
     buttonsLayout->addWidget(m_getSettingsListButton);
     buttonsLayout->addStretch();
-    
+
     m_mainLayout->addWidget(historyLabel);
     m_mainLayout->addWidget(m_historyTextEdit);
     m_mainLayout->addLayout(fwTypeLayout);
     m_mainLayout->addLayout(inputLayout);
     m_mainLayout->addLayout(buttonsLayout);
     m_mainLayout->addStretch();
-    
+
     setLayout(m_mainLayout);
 }
 
@@ -156,19 +149,17 @@ void SettingsPanel::onSetButtonClicked()
     }
 
     QVariant value(valueStr);
-    
+
     bool success = m_interactor->setSetting(m_currentDeviceId, m_currentFwTypeName, settingName, apiColumn, value);
-    
+
     QString channelInfo = isDevice ? "Device" : QString("Канал %1").arg(apiColumn);
     if (success)
     {
-        appendToHistory(QString("Set: %1 = %2 (тип: %3, %4) - Успешно")
-                       .arg(settingName, valueStr, m_currentFwTypeName, channelInfo));
+        appendToHistory(QString("Set: %1 = %2 (тип: %3, %4) - Успешно").arg(settingName, valueStr, m_currentFwTypeName, channelInfo));
     }
     else
     {
-        appendToHistory(QString("Set: %1 = %2 (тип: %3, %4) - Ошибка")
-                       .arg(settingName, valueStr, m_currentFwTypeName, channelInfo));
+        appendToHistory(QString("Set: %1 = %2 (тип: %3, %4) - Ошибка").arg(settingName, valueStr, m_currentFwTypeName, channelInfo));
     }
 }
 
@@ -211,13 +202,18 @@ void SettingsPanel::onGetButtonClicked()
     }
 
     QVariant value = m_interactor->getSetting(m_currentDeviceId, m_currentFwTypeName, settingName, apiColumn);
-    
-    QString valueStr = value.toString();
+
+    if (!value.isValid())
+    {
+        appendToHistory(tr("Не удалось прочитать настройку %1").arg(settingName));
+        return;
+    }
+    const bool hexRegister = value.typeId() == QMetaType::UInt || value.typeId() == QMetaType::ULongLong;
+    const QString valueStr = hexRegister ? QStringLiteral("0x") + QString::number(value.toULongLong(), 16).toUpper() : value.toString();
     m_settingValueEdit->setText(valueStr);
-    
+
     QString channelInfo = isDevice ? "Device" : QString("Канал %1").arg(apiColumn);
-    appendToHistory(QString("Get: %1 = %2 (тип: %3, %4)")
-                   .arg(settingName, valueStr, m_currentFwTypeName, channelInfo));
+    appendToHistory(QString("Get: %1 = %2 (тип: %3, %4)").arg(settingName, valueStr, m_currentFwTypeName, channelInfo));
 }
 
 void SettingsPanel::onGetSettingsListButtonClicked()
@@ -234,8 +230,10 @@ void SettingsPanel::onGetSettingsListButtonClicked()
         return;
     }
 
-    QStringList settingNames = m_interactor->fwSettingList(m_currentDeviceId, m_currentFwTypeName);
-    
+    const auto type = m_interactor->fwName2Type(m_currentFwTypeName);
+    const QStringList settingNames =
+        type ? m_interactor->fwSettingList(m_currentDeviceId, *type) : m_interactor->fwSettingList(m_currentDeviceId, m_currentFwTypeName);
+
     if (settingNames.isEmpty())
     {
         appendToHistory(QString("Get Settings List (тип: %1): список пуст").arg(m_currentFwTypeName));
@@ -261,68 +259,29 @@ void SettingsPanel::onFwTypeComboBoxChanged(int index)
     appendToHistory(QString("Выбран тип прошивки: %1").arg(fwTypeName));
 }
 
-void SettingsPanel::updateFwTypeComboBox()
-{
-    m_fwTypeComboBox->clear();
-    
-    if (m_currentDeviceId < 0)
-    {
-        appendToHistory("Ошибка: устройство не выбрано для обновления списка типов прошивки");
-        return;
-    }
-
-    bool isConnected = m_interactor->isDeviceConnected(m_currentDeviceId);
-    appendToHistory(QString("Обновление списка типов прошивки для устройства %1 (подключено: %2)")
-                   .arg(m_currentDeviceId).arg(isConnected ? "да" : "нет"));
-
-    QStringList fwTypeNames = m_interactor->fwTypeNameList(m_currentDeviceId);
-
-    if (fwTypeNames.isEmpty())
-    {
-        appendToHistory("Список типов прошивки пуст");
-        if (!isConnected)
-        {
-            appendToHistory("Попробуйте подключить устройство и обновить список");
-        }
-        return;
-    }
-
-    m_fwTypeComboBox->addItems(fwTypeNames);
-    appendToHistory(QString("Добавлено типов прошивки: %1").arg(fwTypeNames.size()));
-    
-    if (m_fwTypeComboBox->count() > 0 && m_currentFwTypeName.isEmpty())
-    {
-        m_fwTypeComboBox->setCurrentIndex(0);
-        m_currentFwTypeName = m_fwTypeComboBox->currentText();
-        appendToHistory(QString("Автоматически выбран тип прошивки: %1").arg(m_currentFwTypeName));
-    }
-}
-
 void SettingsPanel::updateChannelComboBox()
 {
     m_channelComboBox->clear();
-    
+
     if (m_currentDeviceId < 0)
         return;
 
-    bool isDevice = (m_currentFwTypeName == "Device");
-    
-    if (isDevice)
+    if (m_currentFwTypeName.isEmpty() || m_currentFwTypeName == "Device")
     {
         m_channelComboBox->setEnabled(false);
         return;
     }
-    
+
     m_channelComboBox->setEnabled(true);
-    
+
     m_channelComboBox->addItem("Default", 0);
-    
+
     uint16_t channels = m_interactor->getDeviceChannels(m_currentDeviceId);
-    for (uint16_t ch = 1; ch <= channels; ++ch)
+    for (int ch = 1; ch <= channels; ++ch)
     {
         m_channelComboBox->addItem(QString("Channel %1").arg(ch), static_cast<int>(ch));
     }
-    
+
     if (m_channelComboBox->count() > 0)
     {
         m_channelComboBox->setCurrentIndex(0);
@@ -347,63 +306,26 @@ void SettingsPanel::refreshFwTypeButtons()
 {
     if (m_currentDeviceId < 0)
         return;
-
-    updateFwTypeComboBox();
-
-    if (!m_currentFwTypeName.isEmpty())
+    const auto names = m_interactor->fwTypeNameList(m_currentDeviceId);
+    const auto previous = m_currentFwTypeName;
     {
-        int index = m_fwTypeComboBox->findText(m_currentFwTypeName);
+        const QSignalBlocker blocker(m_fwTypeComboBox);
+        m_fwTypeComboBox->clear();
+        m_fwTypeComboBox->addItems(names);
+        const auto index = m_fwTypeComboBox->findText(previous);
         if (index >= 0)
-        {
             m_fwTypeComboBox->setCurrentIndex(index);
-        }
     }
-    
+    m_currentFwTypeName = m_fwTypeComboBox->currentText();
     updateChannelComboBox();
+    if (names.isEmpty())
+        appendToHistory(tr("Нет доступных разделов настроек. Подключите устройство и загрузите настройки."));
 }
 
 void SettingsPanel::onRefreshFwTypeButtonClicked()
 {
     if (m_currentDeviceId < 0)
-    {
-        appendToHistory("Ошибка: устройство не выбрано");
-        return;
-    }
-
-    QString savedFwTypeName = m_currentFwTypeName;
-    updateFwTypeComboBox();
-
-    if (!savedFwTypeName.isEmpty())
-    {
-        int index = m_fwTypeComboBox->findText(savedFwTypeName);
-        if (index >= 0)
-        {
-            m_fwTypeComboBox->setCurrentIndex(index);
-            m_currentFwTypeName = savedFwTypeName;
-        }
-        else if (m_fwTypeComboBox->count() > 0)
-        {
-            m_fwTypeComboBox->setCurrentIndex(0);
-            m_currentFwTypeName = m_fwTypeComboBox->currentText();
-            appendToHistory(QString("Предыдущий тип прошивки '%1' не найден, выбран первый доступный: %2")
-                          .arg(savedFwTypeName, m_currentFwTypeName));
-        }
-    }
-    else if (m_fwTypeComboBox->count() > 0)
-    {
-        m_fwTypeComboBox->setCurrentIndex(0);
-        m_currentFwTypeName = m_fwTypeComboBox->currentText();
-    }
-    
-    updateChannelComboBox();
-}
-
-QString SettingsPanel::currentSettingsType() const
-{
-    return m_currentFwTypeName;
-}
-
-bool SettingsPanel::hasActiveSettings() const
-{
-    return m_currentDeviceId >= 0 && !m_currentFwTypeName.isEmpty();
+        appendToHistory(tr("Ошибка: устройство не выбрано"));
+    else
+        refreshFwTypeButtons();
 }

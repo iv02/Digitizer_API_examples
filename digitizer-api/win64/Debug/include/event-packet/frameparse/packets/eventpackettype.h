@@ -21,6 +21,8 @@ enum class EventPacketType : quint8
     PsdEventInfoV2 = 10,
     ReducedEventInfoPSD = 11,
     ReducedEventInfoPHA = 12,
+    Telemetry = 13,
+    MeasurementStart = 14,
     InvalidEventInfo = 255
 };
 

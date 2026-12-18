@@ -44,6 +44,7 @@ class DeviceSettingsTableModel : public QAbstractTableModel, public IAbstractSet
     void setSettingsValues(const QJsonObject &values) override;
     QVariantList getSettings(FirmwareSettingsType type = FirmwareSettingsType::Default) const override;
     QJsonObject getCurrentSettingsObject() override;
+    QVariantMap getCurrentSettingsMap() override;
     [[nodiscard]] bool hasSettingsChanges() const override;
 
   private:

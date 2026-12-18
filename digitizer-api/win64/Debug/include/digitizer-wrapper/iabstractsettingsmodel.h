@@ -66,6 +66,9 @@ class IAbstractSettingsModel
     virtual void setSettingsValues(const QJsonObject &values) = 0;
     [[nodiscard]] virtual QVariantList getSettings(FirmwareSettingsType type = FirmwareSettingsType::Default) const = 0;
     virtual QJsonObject getCurrentSettingsObject() = 0;
+    virtual QVariantMap getCurrentSettingsMap();
+    QByteArray getCurrentSettingsJson();
+    static QJsonObject settingsMapToObject(const QVariantMap &values);
     [[nodiscard]] virtual bool hasSettingsChanges() const = 0;
     virtual void commitSettings() = 0;
     virtual void resetSettings() = 0;
@@ -76,6 +79,7 @@ class IAbstractSettingsModel
     void fillComboBoxSettingItem(SettingItem &item, const QJsonObject &object) noexcept;
     void fillToggleSettingItem(SettingItem &item, const QJsonObject &object) noexcept;
     void fillIntLineEditSettingItem(SettingItem &item, const QJsonObject &object) noexcept;
+    void fillHexLineEditSettingItem(SettingItem &item, const QJsonObject &object) noexcept;
     void fillFloatLineEditSettingItem(SettingItem &item, const QJsonObject &object) noexcept;
     void fillIntSpinBoxSettingItem(SettingItem &item, const QJsonObject &object) noexcept;
     void fillFloatSpinBoxSettingItem(SettingItem &item, const QJsonObject &object) noexcept;

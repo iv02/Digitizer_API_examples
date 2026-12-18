@@ -7,6 +7,8 @@
 #include <QObject>
 #include <QUuid>
 
+#include <stop_token>
+
 namespace network
 {
 enum class NETWORK_DEVICE_EVENT;
@@ -23,24 +25,27 @@ class CommandDeviceConnector : public QObject
     ~CommandDeviceConnector() override = default;
 
   public slots:
-    void initialize(int64_t deviceId, QUuid softwareId, std::shared_ptr<grpc::Channel> channel, quint16 port);
+    void initialize(int64_t deviceId, QUuid softwareId, std::shared_ptr<grpc::Channel> channel, quint16 port, std::stop_token stopToken = {});
     void sendCommand(NETWORK_DEVICE_COMMAND command, QVariantList parameters) const;
 
-  private slots:
-    void processConnectDevice() const;
-    void processDisconnectDevice() const;
-    void processUpdateDeviceFirmware(QVariantList parameters) const;
-    void processUpdateDeviceRootFS(QVariantList parameters) const;
-    void processRebootDevice() const;
-    void processGetFirmwareSettingsSchema() const;
-    void processGetFirmwareSettingsValues() const;
-    void processSetFirmwareSettingsValues(QVariantList parameters) const;
-    void processGetProtocolVersion() const;
-    void processStartDeviceMeasurement(QVariantList parameters) const;
-    void processStartDeviceMeasurementWithTime(QVariantList parameters) const;
-    void processStopDeviceMeasurement(QVariantList parameters) const;
+  private:
+    void processConnectDevice(grpc::ClientContext &context) const;
+    void processDisconnectDevice(grpc::ClientContext &context) const;
+    void processSetDeviceIp(grpc::ClientContext &context, QVariantList parameters) const;
+    void processSetFactoryParameters(grpc::ClientContext &context, QVariantList parameters) const;
+    void processUpdateDeviceFirmware(grpc::ClientContext &context, QVariantList parameters) const;
+    void processUpdateDeviceRootFS(grpc::ClientContext &context, QVariantList parameters) const;
+    void processRebootDevice(grpc::ClientContext &context) const;
+    void processGetFirmwareSettingsSchema(grpc::ClientContext &context, QVariantList parameters) const;
+    void processGetFirmwareSettingsValues(grpc::ClientContext &context, QVariantList parameters) const;
+    void processSetFirmwareSettingsValues(grpc::ClientContext &context, QVariantList parameters) const;
+    void processGetProtocolVersion(grpc::ClientContext &context) const;
+    void processStartDeviceMeasurement(grpc::ClientContext &context, QVariantList parameters) const;
+    void processStartDeviceMeasurementWithTime(grpc::ClientContext &context, QVariantList parameters) const;
+    void processStopDeviceMeasurement(grpc::ClientContext &context, QVariantList parameters) const;
 
   private:
+    std::stop_token m_stopToken;
     int64_t m_deviceId{};
     QUuid m_softwareId{};
 

@@ -1,10 +1,10 @@
 #include "mainwindow.h"
-#include "devicecontrolpanel.h"
-#include "settingspanel.h"
-#include "waveformspectrumwidget.h"
 #include "datatablewidget.h"
+#include "devicecontrolpanel.h"
 #include "digitizerinteractor.h"
 #include "frameparse/packetwrappers/eventdata.h"
+#include "settingspanel.h"
+#include "waveformspectrumwidget.h"
 
 #include <QGridLayout>
 #include <QMetaObject>
@@ -12,31 +12,15 @@
 
 using namespace digi;
 
-namespace
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent), m_digitizerInteractor(nullptr), m_deviceControlPanel(nullptr), m_settingsPanel(nullptr), m_waveformSpectrumWidget(nullptr),
+      m_dataTableWidget(nullptr), m_updateTimer(nullptr), m_hasPendingData(false)
 {
-    struct EventDataMetaType
-    {
-        EventDataMetaType()
-        {
-            qRegisterMetaType<network::EventData>("network::EventData");
-            qRegisterMetaType<QVector<network::EventData>>("QVector<network::EventData>");
-        }
-    };
-    static EventDataMetaType eventDataMetaType;
-}
-
-MainWindow::MainWindow(QWidget *parent) 
-    : QMainWindow(parent)
-    , m_digitizerInteractor(nullptr)
-    , m_deviceControlPanel(nullptr)
-    , m_settingsPanel(nullptr)
-    , m_waveformSpectrumWidget(nullptr)
-    , m_dataTableWidget(nullptr)
-    , m_updateTimer(nullptr)
-    , m_hasPendingData(false)
-{
+    qRegisterMetaType<network::EventData>("network::EventData");
+    qRegisterMetaType<QVector<network::EventData>>("QVector<network::EventData>");
     setupUi();
     setupConnections();
+    m_deviceControlPanel->refreshDevices();
     setStyle();
 }
 
@@ -78,76 +62,52 @@ void MainWindow::setupUi()
 
 void MainWindow::setupConnections()
 {
-    connect(m_deviceControlPanel, &DeviceControlPanel::deviceSelectionChanged, this,
-            &MainWindow::onDeviceSelectionChanged);
-    connect(m_deviceControlPanel, &DeviceControlPanel::deviceConnected, this,
-            [this](int64_t deviceId) {
-                if (m_settingsPanel->hasActiveSettings())
-                {
-                    m_settingsPanel->refreshFwTypeButtons();
-                }
-            });
-    connect(m_deviceControlPanel, &DeviceControlPanel::configurationApplied, this, [this]() {
-        m_settingsPanel->refreshFwTypeButtons();
+    connect(m_deviceControlPanel, &DeviceControlPanel::deviceSelectionChanged, this, &MainWindow::onDeviceSelectionChanged);
+    connect(m_deviceControlPanel, &DeviceControlPanel::settingsUpdated, this, [this](int64_t id) {
+        if (m_deviceControlPanel->currentDeviceId() == id)
+            m_settingsPanel->refreshFwTypeButtons();
     });
 
-    m_digitizerInteractor->setDataEventCallback([this](const network::EventData &eventData) {
-        QMetaObject::invokeMethod(this, [this, eventData]() {
-            m_pendingEventData = eventData;
-            m_hasPendingData = true;
-
-            if (!m_updateTimer->isActive())
-            {
-                m_updateTimer->start();
-            }
-        }, Qt::QueuedConnection);
-    });
-
+    m_digitizerInteractor->setDataEventCallback(
+        [this](const network::EventData &event) { QMetaObject::invokeMethod(this, [this, event]() { handleEvent(event); }, Qt::QueuedConnection); });
     m_digitizerInteractor->setDataBatchCallback([this](const QVector<network::EventData> &batch) {
-        QMetaObject::invokeMethod(this, [this, batch]() {
-            if (!batch.isEmpty())
-            {
-                m_pendingEventData = batch.last();
-                m_hasPendingData = true;
-
-                if (!m_updateTimer->isActive())
-                {
-                    m_updateTimer->start();
-                }
-            }
-        }, Qt::QueuedConnection);
+        QMetaObject::invokeMethod(
+            this,
+            [this, batch]() {
+                for (const auto &event : batch)
+                    handleEvent(event);
+            },
+            Qt::QueuedConnection);
     });
+}
+
+void MainWindow::handleEvent(const network::EventData &event)
+{
+    if (event.infoPacket && event.infoPacket->type() == network::EventPacketType::MeasurementStart)
+    {
+        const auto header = event.infoPacket->header();
+        m_deviceControlPanel->appendLog(tr("Id %1: measurement start, RTC %2").arg(header.deviceId).arg(header.rtc));
+        return;
+    }
+    m_pendingEventData = event;
+    m_hasPendingData = true;
+    if (!m_updateTimer->isActive())
+        m_updateTimer->start();
 }
 
 void MainWindow::onUpdateTimer()
 {
     if (m_hasPendingData)
     {
-        QMetaObject::invokeMethod(m_waveformSpectrumWidget, "processEventData", Qt::QueuedConnection,
-                                  Q_ARG(const network::EventData &, m_pendingEventData));
-        QMetaObject::invokeMethod(m_dataTableWidget, "processEventData", Qt::QueuedConnection,
-                                  Q_ARG(const network::EventData &, m_pendingEventData));
+        QMetaObject::invokeMethod(m_waveformSpectrumWidget, "processEventData", Qt::QueuedConnection, Q_ARG(const network::EventData &, m_pendingEventData));
+        QMetaObject::invokeMethod(m_dataTableWidget, "processEventData", Qt::QueuedConnection, Q_ARG(const network::EventData &, m_pendingEventData));
         m_hasPendingData = false;
     }
 }
 
 void MainWindow::onDeviceSelectionChanged(int64_t deviceId)
 {
-    if (deviceId >= 0)
-    {
-        if (!m_settingsPanel->hasActiveSettings())
-        {
-            m_settingsPanel->showSettings(deviceId, "Device");
-        }
-        else
-        {
-            m_settingsPanel->showSettings(deviceId, m_settingsPanel->currentSettingsType());
-        }
-    }
-    else
-    {
-        m_settingsPanel->hideSettings();
-    }
+    m_settingsPanel->showSettings(deviceId);
 }
 
 void MainWindow::setStyle()

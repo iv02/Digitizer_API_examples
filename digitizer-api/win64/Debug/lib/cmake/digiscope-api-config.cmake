@@ -46,4 +46,6 @@ else()
     set(DIGISCOPE_API_HAS_FW_SETTINGS_WRAPPER FALSE)
 endif()
 
+set(DIGISCOPE_API_HAS_LABVIEW ON)
+
 message(STATUS "Found digiscope-api ${DIGISCOPE_API_VERSION}")

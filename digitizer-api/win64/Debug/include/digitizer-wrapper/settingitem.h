@@ -79,7 +79,8 @@ struct SettingItem
         Toggle,
         IntSpinBox,
         FloatSpinBox,
-        Unknown
+        Unknown,
+        HexLineEdit
     };
 
     UiType uiType;

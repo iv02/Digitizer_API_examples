@@ -23,11 +23,9 @@ class SettingsPanel : public QWidget
     explicit SettingsPanel(digi::DigitizerInteractor *interactor, QWidget *parent = nullptr);
     ~SettingsPanel() override = default;
 
-    void showSettings(int64_t deviceId, const QString &fwTypeName);
+    void showSettings(int64_t deviceId);
     void hideSettings();
     void refreshFwTypeButtons();
-    QString currentSettingsType() const;
-    bool hasActiveSettings() const;
 
   private slots:
     void onSetButtonClicked();
@@ -39,13 +37,12 @@ class SettingsPanel : public QWidget
   private:
     void setupUi();
     void setupConnections();
-    void updateFwTypeComboBox();
     void updateChannelComboBox();
     void appendToHistory(const QString &message);
     void clearInputs();
 
     digi::DigitizerInteractor *m_interactor;
-    
+
     // UI элементы
     QTextEdit *m_historyTextEdit;
     QLineEdit *m_settingNameEdit;
@@ -56,10 +53,9 @@ class SettingsPanel : public QWidget
     QPushButton *m_getSettingsListButton;
     QPushButton *m_refreshFwTypeButton;
     QComboBox *m_channelComboBox;
-    
+
     QVBoxLayout *m_mainLayout;
-    
+
     int64_t m_currentDeviceId = -1;
     QString m_currentFwTypeName;
 };
-

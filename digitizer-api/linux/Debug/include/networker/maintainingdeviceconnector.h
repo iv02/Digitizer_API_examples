@@ -7,6 +7,9 @@
 #include <QObject>
 #include <QUuid>
 
+#include <optional>
+#include <stop_token>
+
 class QTimer;
 
 namespace network
@@ -27,14 +30,16 @@ class MaintainingDeviceConnector : public QObject
 
   public slots:
     bool isConnected() const;
-    void initialize(int64_t deviceId, QUuid softwareId, std::shared_ptr<grpc::Channel> channel);
+    void initialize(int64_t deviceId, QUuid softwareId, std::shared_ptr<grpc::Channel> channel, std::stop_token stopToken = {});
     void onDeviceConnected();
     void onDeviceDisconnected();
 
   private:
     void ping();
+    void emitDeviceErrorIfChanged(const PingResponse &response);
 
   private:
+    std::stop_token m_stopToken;
     int64_t m_deviceId{};
     QUuid m_softwareId{};
 
@@ -43,6 +48,8 @@ class MaintainingDeviceConnector : public QObject
     bool m_connectionState{false};
     QTimer *m_pingTimer{nullptr};
     QDateTime m_lastPingTime{};
+    int m_failedPings{0};
+    std::optional<std::pair<uint32_t, QString>> m_lastDeviceError{};
 };
 
 } // namespace network

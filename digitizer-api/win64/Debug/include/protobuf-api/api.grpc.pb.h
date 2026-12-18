@@ -262,6 +262,20 @@ class CommandApi final {
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::DisconnectReply>> PrepareAsyncDisconnectDevice(::grpc::ClientContext* context, const ::DisconnectRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::DisconnectReply>>(PrepareAsyncDisconnectDeviceRaw(context, request, cq));
     }
+    virtual ::grpc::Status SetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::SetDeviceIpReply* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetDeviceIpReply>> AsyncSetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetDeviceIpReply>>(AsyncSetDeviceIpRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetDeviceIpReply>> PrepareAsyncSetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetDeviceIpReply>>(PrepareAsyncSetDeviceIpRaw(context, request, cq));
+    }
+    virtual ::grpc::Status SetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::SetFactoryParametersReply* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetFactoryParametersReply>> AsyncSetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetFactoryParametersReply>>(AsyncSetFactoryParametersRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetFactoryParametersReply>> PrepareAsyncSetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::SetFactoryParametersReply>>(PrepareAsyncSetFactoryParametersRaw(context, request, cq));
+    }
     virtual ::grpc::Status UpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::FirmwareUpdateReply* response) = 0;
     std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::FirmwareUpdateReply>> AsyncUpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::FirmwareUpdateReply>>(AsyncUpdateDeviceFirmwareRaw(context, request, cq));
@@ -334,6 +348,10 @@ class CommandApi final {
       virtual void ConnectDevice(::grpc::ClientContext* context, const ::ConnectRequest* request, ::ConnectReply* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void DisconnectDevice(::grpc::ClientContext* context, const ::DisconnectRequest* request, ::DisconnectReply* response, std::function<void(::grpc::Status)>) = 0;
       virtual void DisconnectDevice(::grpc::ClientContext* context, const ::DisconnectRequest* request, ::DisconnectReply* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void SetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest* request, ::SetDeviceIpReply* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest* request, ::SetDeviceIpReply* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void SetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest* request, ::SetFactoryParametersReply* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest* request, ::SetFactoryParametersReply* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void UpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest* request, ::FirmwareUpdateReply* response, std::function<void(::grpc::Status)>) = 0;
       virtual void UpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest* request, ::FirmwareUpdateReply* response, ::grpc::ClientUnaryReactor* reactor) = 0;
       virtual void UpdateDeviceRootFS(::grpc::ClientContext* context, const ::DeviceRootFSUpdateRequest* request, ::DeviceRootFSUpdateReply* response, std::function<void(::grpc::Status)>) = 0;
@@ -363,6 +381,10 @@ class CommandApi final {
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::ConnectReply>* PrepareAsyncConnectDeviceRaw(::grpc::ClientContext* context, const ::ConnectRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::DisconnectReply>* AsyncDisconnectDeviceRaw(::grpc::ClientContext* context, const ::DisconnectRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::DisconnectReply>* PrepareAsyncDisconnectDeviceRaw(::grpc::ClientContext* context, const ::DisconnectRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::SetDeviceIpReply>* AsyncSetDeviceIpRaw(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::SetDeviceIpReply>* PrepareAsyncSetDeviceIpRaw(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::SetFactoryParametersReply>* AsyncSetFactoryParametersRaw(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::SetFactoryParametersReply>* PrepareAsyncSetFactoryParametersRaw(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::FirmwareUpdateReply>* AsyncUpdateDeviceFirmwareRaw(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::FirmwareUpdateReply>* PrepareAsyncUpdateDeviceFirmwareRaw(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::grpc::CompletionQueue* cq) = 0;
     virtual ::grpc::ClientAsyncResponseReaderInterface< ::DeviceRootFSUpdateReply>* AsyncUpdateDeviceRootFSRaw(::grpc::ClientContext* context, const ::DeviceRootFSUpdateRequest& request, ::grpc::CompletionQueue* cq) = 0;
@@ -405,6 +427,20 @@ class CommandApi final {
     }
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::DisconnectReply>> PrepareAsyncDisconnectDevice(::grpc::ClientContext* context, const ::DisconnectRequest& request, ::grpc::CompletionQueue* cq) {
       return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::DisconnectReply>>(PrepareAsyncDisconnectDeviceRaw(context, request, cq));
+    }
+    ::grpc::Status SetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::SetDeviceIpReply* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetDeviceIpReply>> AsyncSetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetDeviceIpReply>>(AsyncSetDeviceIpRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetDeviceIpReply>> PrepareAsyncSetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetDeviceIpReply>>(PrepareAsyncSetDeviceIpRaw(context, request, cq));
+    }
+    ::grpc::Status SetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::SetFactoryParametersReply* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetFactoryParametersReply>> AsyncSetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetFactoryParametersReply>>(AsyncSetFactoryParametersRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetFactoryParametersReply>> PrepareAsyncSetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::SetFactoryParametersReply>>(PrepareAsyncSetFactoryParametersRaw(context, request, cq));
     }
     ::grpc::Status UpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::FirmwareUpdateReply* response) override;
     std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::FirmwareUpdateReply>> AsyncUpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::grpc::CompletionQueue* cq) {
@@ -478,6 +514,10 @@ class CommandApi final {
       void ConnectDevice(::grpc::ClientContext* context, const ::ConnectRequest* request, ::ConnectReply* response, ::grpc::ClientUnaryReactor* reactor) override;
       void DisconnectDevice(::grpc::ClientContext* context, const ::DisconnectRequest* request, ::DisconnectReply* response, std::function<void(::grpc::Status)>) override;
       void DisconnectDevice(::grpc::ClientContext* context, const ::DisconnectRequest* request, ::DisconnectReply* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest* request, ::SetDeviceIpReply* response, std::function<void(::grpc::Status)>) override;
+      void SetDeviceIp(::grpc::ClientContext* context, const ::SetDeviceIpRequest* request, ::SetDeviceIpReply* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest* request, ::SetFactoryParametersReply* response, std::function<void(::grpc::Status)>) override;
+      void SetFactoryParameters(::grpc::ClientContext* context, const ::SetFactoryParametersRequest* request, ::SetFactoryParametersReply* response, ::grpc::ClientUnaryReactor* reactor) override;
       void UpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest* request, ::FirmwareUpdateReply* response, std::function<void(::grpc::Status)>) override;
       void UpdateDeviceFirmware(::grpc::ClientContext* context, const ::FirmwareUpdateRequest* request, ::FirmwareUpdateReply* response, ::grpc::ClientUnaryReactor* reactor) override;
       void UpdateDeviceRootFS(::grpc::ClientContext* context, const ::DeviceRootFSUpdateRequest* request, ::DeviceRootFSUpdateReply* response, std::function<void(::grpc::Status)>) override;
@@ -513,6 +553,10 @@ class CommandApi final {
     ::grpc::ClientAsyncResponseReader< ::ConnectReply>* PrepareAsyncConnectDeviceRaw(::grpc::ClientContext* context, const ::ConnectRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::DisconnectReply>* AsyncDisconnectDeviceRaw(::grpc::ClientContext* context, const ::DisconnectRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::DisconnectReply>* PrepareAsyncDisconnectDeviceRaw(::grpc::ClientContext* context, const ::DisconnectRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::SetDeviceIpReply>* AsyncSetDeviceIpRaw(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::SetDeviceIpReply>* PrepareAsyncSetDeviceIpRaw(::grpc::ClientContext* context, const ::SetDeviceIpRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::SetFactoryParametersReply>* AsyncSetFactoryParametersRaw(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::SetFactoryParametersReply>* PrepareAsyncSetFactoryParametersRaw(::grpc::ClientContext* context, const ::SetFactoryParametersRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::FirmwareUpdateReply>* AsyncUpdateDeviceFirmwareRaw(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::FirmwareUpdateReply>* PrepareAsyncUpdateDeviceFirmwareRaw(::grpc::ClientContext* context, const ::FirmwareUpdateRequest& request, ::grpc::CompletionQueue* cq) override;
     ::grpc::ClientAsyncResponseReader< ::DeviceRootFSUpdateReply>* AsyncUpdateDeviceRootFSRaw(::grpc::ClientContext* context, const ::DeviceRootFSUpdateRequest& request, ::grpc::CompletionQueue* cq) override;
@@ -534,6 +578,8 @@ class CommandApi final {
     const ::grpc::internal::RpcMethod rpcmethod_ProtocolVersion_;
     const ::grpc::internal::RpcMethod rpcmethod_ConnectDevice_;
     const ::grpc::internal::RpcMethod rpcmethod_DisconnectDevice_;
+    const ::grpc::internal::RpcMethod rpcmethod_SetDeviceIp_;
+    const ::grpc::internal::RpcMethod rpcmethod_SetFactoryParameters_;
     const ::grpc::internal::RpcMethod rpcmethod_UpdateDeviceFirmware_;
     const ::grpc::internal::RpcMethod rpcmethod_UpdateDeviceRootFS_;
     const ::grpc::internal::RpcMethod rpcmethod_RebootDevice_;
@@ -553,6 +599,8 @@ class CommandApi final {
     virtual ::grpc::Status ProtocolVersion(::grpc::ServerContext* context, const ::ProtocolVersionRequest* request, ::ProtocolVersionReply* response);
     virtual ::grpc::Status ConnectDevice(::grpc::ServerContext* context, const ::ConnectRequest* request, ::ConnectReply* response);
     virtual ::grpc::Status DisconnectDevice(::grpc::ServerContext* context, const ::DisconnectRequest* request, ::DisconnectReply* response);
+    virtual ::grpc::Status SetDeviceIp(::grpc::ServerContext* context, const ::SetDeviceIpRequest* request, ::SetDeviceIpReply* response);
+    virtual ::grpc::Status SetFactoryParameters(::grpc::ServerContext* context, const ::SetFactoryParametersRequest* request, ::SetFactoryParametersReply* response);
     virtual ::grpc::Status UpdateDeviceFirmware(::grpc::ServerContext* context, const ::FirmwareUpdateRequest* request, ::FirmwareUpdateReply* response);
     virtual ::grpc::Status UpdateDeviceRootFS(::grpc::ServerContext* context, const ::DeviceRootFSUpdateRequest* request, ::DeviceRootFSUpdateReply* response);
     virtual ::grpc::Status RebootDevice(::grpc::ServerContext* context, const ::RebootRequest* request, ::RebootReply* response);
@@ -624,12 +672,52 @@ class CommandApi final {
     }
   };
   template <class BaseClass>
+  class WithAsyncMethod_SetDeviceIp : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SetDeviceIp() {
+      ::grpc::Service::MarkMethodAsync(3);
+    }
+    ~WithAsyncMethod_SetDeviceIp() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDeviceIp(::grpc::ServerContext* /*context*/, const ::SetDeviceIpRequest* /*request*/, ::SetDeviceIpReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetDeviceIp(::grpc::ServerContext* context, ::SetDeviceIpRequest* request, ::grpc::ServerAsyncResponseWriter< ::SetDeviceIpReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_SetFactoryParameters : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SetFactoryParameters() {
+      ::grpc::Service::MarkMethodAsync(4);
+    }
+    ~WithAsyncMethod_SetFactoryParameters() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetFactoryParameters(::grpc::ServerContext* /*context*/, const ::SetFactoryParametersRequest* /*request*/, ::SetFactoryParametersReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetFactoryParameters(::grpc::ServerContext* context, ::SetFactoryParametersRequest* request, ::grpc::ServerAsyncResponseWriter< ::SetFactoryParametersReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithAsyncMethod_UpdateDeviceFirmware : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_UpdateDeviceFirmware() {
-      ::grpc::Service::MarkMethodAsync(3);
+      ::grpc::Service::MarkMethodAsync(5);
     }
     ~WithAsyncMethod_UpdateDeviceFirmware() override {
       BaseClassMustBeDerivedFromService(this);
@@ -640,7 +728,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestUpdateDeviceFirmware(::grpc::ServerContext* context, ::FirmwareUpdateRequest* request, ::grpc::ServerAsyncResponseWriter< ::FirmwareUpdateReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -649,7 +737,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_UpdateDeviceRootFS() {
-      ::grpc::Service::MarkMethodAsync(4);
+      ::grpc::Service::MarkMethodAsync(6);
     }
     ~WithAsyncMethod_UpdateDeviceRootFS() override {
       BaseClassMustBeDerivedFromService(this);
@@ -660,7 +748,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestUpdateDeviceRootFS(::grpc::ServerContext* context, ::DeviceRootFSUpdateRequest* request, ::grpc::ServerAsyncResponseWriter< ::DeviceRootFSUpdateReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -669,7 +757,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_RebootDevice() {
-      ::grpc::Service::MarkMethodAsync(5);
+      ::grpc::Service::MarkMethodAsync(7);
     }
     ~WithAsyncMethod_RebootDevice() override {
       BaseClassMustBeDerivedFromService(this);
@@ -680,7 +768,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestRebootDevice(::grpc::ServerContext* context, ::RebootRequest* request, ::grpc::ServerAsyncResponseWriter< ::RebootReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -689,7 +777,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_FirmwareSettingsSchema() {
-      ::grpc::Service::MarkMethodAsync(6);
+      ::grpc::Service::MarkMethodAsync(8);
     }
     ~WithAsyncMethod_FirmwareSettingsSchema() override {
       BaseClassMustBeDerivedFromService(this);
@@ -700,7 +788,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestFirmwareSettingsSchema(::grpc::ServerContext* context, ::FirmwareSettingsSchemaRequest* request, ::grpc::ServerAsyncResponseWriter< ::FirmwareSettingsSchemaReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -709,7 +797,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_FirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodAsync(7);
+      ::grpc::Service::MarkMethodAsync(9);
     }
     ~WithAsyncMethod_FirmwareSettingsValues() override {
       BaseClassMustBeDerivedFromService(this);
@@ -720,7 +808,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestFirmwareSettingsValues(::grpc::ServerContext* context, ::FirmwareSettingsValuesRequest* request, ::grpc::ServerAsyncResponseWriter< ::FirmwareSettingsValuesReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -729,7 +817,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_SetFirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodAsync(8);
+      ::grpc::Service::MarkMethodAsync(10);
     }
     ~WithAsyncMethod_SetFirmwareSettingsValues() override {
       BaseClassMustBeDerivedFromService(this);
@@ -740,7 +828,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetFirmwareSettingsValues(::grpc::ServerContext* context, ::SetFirmwareSettingsValuesRequest* request, ::grpc::ServerAsyncResponseWriter< ::SetFirmwareSettingsValuesReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -749,7 +837,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_StartMeasurement() {
-      ::grpc::Service::MarkMethodAsync(9);
+      ::grpc::Service::MarkMethodAsync(11);
     }
     ~WithAsyncMethod_StartMeasurement() override {
       BaseClassMustBeDerivedFromService(this);
@@ -760,7 +848,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStartMeasurement(::grpc::ServerContext* context, ::StartMeasurementRequest* request, ::grpc::ServerAsyncResponseWriter< ::StartMeasurementReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -769,7 +857,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_StopMeasurement() {
-      ::grpc::Service::MarkMethodAsync(10);
+      ::grpc::Service::MarkMethodAsync(12);
     }
     ~WithAsyncMethod_StopMeasurement() override {
       BaseClassMustBeDerivedFromService(this);
@@ -780,7 +868,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStopMeasurement(::grpc::ServerContext* context, ::StopMeasurementRequest* request, ::grpc::ServerAsyncResponseWriter< ::StopMeasurementReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -789,7 +877,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithAsyncMethod_StartMeasurementWithTime() {
-      ::grpc::Service::MarkMethodAsync(11);
+      ::grpc::Service::MarkMethodAsync(13);
     }
     ~WithAsyncMethod_StartMeasurementWithTime() override {
       BaseClassMustBeDerivedFromService(this);
@@ -800,10 +888,10 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStartMeasurementWithTime(::grpc::ServerContext* context, ::StartMeasurementWithTimeRequest* request, ::grpc::ServerAsyncResponseWriter< ::StartMeasurementWithTimeReply>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
-  typedef WithAsyncMethod_ProtocolVersion<WithAsyncMethod_ConnectDevice<WithAsyncMethod_DisconnectDevice<WithAsyncMethod_UpdateDeviceFirmware<WithAsyncMethod_UpdateDeviceRootFS<WithAsyncMethod_RebootDevice<WithAsyncMethod_FirmwareSettingsSchema<WithAsyncMethod_FirmwareSettingsValues<WithAsyncMethod_SetFirmwareSettingsValues<WithAsyncMethod_StartMeasurement<WithAsyncMethod_StopMeasurement<WithAsyncMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > AsyncService;
+  typedef WithAsyncMethod_ProtocolVersion<WithAsyncMethod_ConnectDevice<WithAsyncMethod_DisconnectDevice<WithAsyncMethod_SetDeviceIp<WithAsyncMethod_SetFactoryParameters<WithAsyncMethod_UpdateDeviceFirmware<WithAsyncMethod_UpdateDeviceRootFS<WithAsyncMethod_RebootDevice<WithAsyncMethod_FirmwareSettingsSchema<WithAsyncMethod_FirmwareSettingsValues<WithAsyncMethod_SetFirmwareSettingsValues<WithAsyncMethod_StartMeasurement<WithAsyncMethod_StopMeasurement<WithAsyncMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > > > AsyncService;
   template <class BaseClass>
   class WithCallbackMethod_ProtocolVersion : public BaseClass {
    private:
@@ -886,18 +974,72 @@ class CommandApi final {
       ::grpc::CallbackServerContext* /*context*/, const ::DisconnectRequest* /*request*/, ::DisconnectReply* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithCallbackMethod_SetDeviceIp : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SetDeviceIp() {
+      ::grpc::Service::MarkMethodCallback(3,
+          new ::grpc::internal::CallbackUnaryHandler< ::SetDeviceIpRequest, ::SetDeviceIpReply>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::SetDeviceIpRequest* request, ::SetDeviceIpReply* response) { return this->SetDeviceIp(context, request, response); }));}
+    void SetMessageAllocatorFor_SetDeviceIp(
+        ::grpc::MessageAllocator< ::SetDeviceIpRequest, ::SetDeviceIpReply>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(3);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::SetDeviceIpRequest, ::SetDeviceIpReply>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SetDeviceIp() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDeviceIp(::grpc::ServerContext* /*context*/, const ::SetDeviceIpRequest* /*request*/, ::SetDeviceIpReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetDeviceIp(
+      ::grpc::CallbackServerContext* /*context*/, const ::SetDeviceIpRequest* /*request*/, ::SetDeviceIpReply* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_SetFactoryParameters : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SetFactoryParameters() {
+      ::grpc::Service::MarkMethodCallback(4,
+          new ::grpc::internal::CallbackUnaryHandler< ::SetFactoryParametersRequest, ::SetFactoryParametersReply>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::SetFactoryParametersRequest* request, ::SetFactoryParametersReply* response) { return this->SetFactoryParameters(context, request, response); }));}
+    void SetMessageAllocatorFor_SetFactoryParameters(
+        ::grpc::MessageAllocator< ::SetFactoryParametersRequest, ::SetFactoryParametersReply>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(4);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::SetFactoryParametersRequest, ::SetFactoryParametersReply>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SetFactoryParameters() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetFactoryParameters(::grpc::ServerContext* /*context*/, const ::SetFactoryParametersRequest* /*request*/, ::SetFactoryParametersReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetFactoryParameters(
+      ::grpc::CallbackServerContext* /*context*/, const ::SetFactoryParametersRequest* /*request*/, ::SetFactoryParametersReply* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithCallbackMethod_UpdateDeviceFirmware : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_UpdateDeviceFirmware() {
-      ::grpc::Service::MarkMethodCallback(3,
+      ::grpc::Service::MarkMethodCallback(5,
           new ::grpc::internal::CallbackUnaryHandler< ::FirmwareUpdateRequest, ::FirmwareUpdateReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::FirmwareUpdateRequest* request, ::FirmwareUpdateReply* response) { return this->UpdateDeviceFirmware(context, request, response); }));}
     void SetMessageAllocatorFor_UpdateDeviceFirmware(
         ::grpc::MessageAllocator< ::FirmwareUpdateRequest, ::FirmwareUpdateReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(3);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(5);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::FirmwareUpdateRequest, ::FirmwareUpdateReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -918,13 +1060,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_UpdateDeviceRootFS() {
-      ::grpc::Service::MarkMethodCallback(4,
+      ::grpc::Service::MarkMethodCallback(6,
           new ::grpc::internal::CallbackUnaryHandler< ::DeviceRootFSUpdateRequest, ::DeviceRootFSUpdateReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::DeviceRootFSUpdateRequest* request, ::DeviceRootFSUpdateReply* response) { return this->UpdateDeviceRootFS(context, request, response); }));}
     void SetMessageAllocatorFor_UpdateDeviceRootFS(
         ::grpc::MessageAllocator< ::DeviceRootFSUpdateRequest, ::DeviceRootFSUpdateReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(4);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(6);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::DeviceRootFSUpdateRequest, ::DeviceRootFSUpdateReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -945,13 +1087,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_RebootDevice() {
-      ::grpc::Service::MarkMethodCallback(5,
+      ::grpc::Service::MarkMethodCallback(7,
           new ::grpc::internal::CallbackUnaryHandler< ::RebootRequest, ::RebootReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::RebootRequest* request, ::RebootReply* response) { return this->RebootDevice(context, request, response); }));}
     void SetMessageAllocatorFor_RebootDevice(
         ::grpc::MessageAllocator< ::RebootRequest, ::RebootReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(5);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(7);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::RebootRequest, ::RebootReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -972,13 +1114,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_FirmwareSettingsSchema() {
-      ::grpc::Service::MarkMethodCallback(6,
+      ::grpc::Service::MarkMethodCallback(8,
           new ::grpc::internal::CallbackUnaryHandler< ::FirmwareSettingsSchemaRequest, ::FirmwareSettingsSchemaReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::FirmwareSettingsSchemaRequest* request, ::FirmwareSettingsSchemaReply* response) { return this->FirmwareSettingsSchema(context, request, response); }));}
     void SetMessageAllocatorFor_FirmwareSettingsSchema(
         ::grpc::MessageAllocator< ::FirmwareSettingsSchemaRequest, ::FirmwareSettingsSchemaReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(6);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(8);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::FirmwareSettingsSchemaRequest, ::FirmwareSettingsSchemaReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -999,13 +1141,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_FirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodCallback(7,
+      ::grpc::Service::MarkMethodCallback(9,
           new ::grpc::internal::CallbackUnaryHandler< ::FirmwareSettingsValuesRequest, ::FirmwareSettingsValuesReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::FirmwareSettingsValuesRequest* request, ::FirmwareSettingsValuesReply* response) { return this->FirmwareSettingsValues(context, request, response); }));}
     void SetMessageAllocatorFor_FirmwareSettingsValues(
         ::grpc::MessageAllocator< ::FirmwareSettingsValuesRequest, ::FirmwareSettingsValuesReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(7);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(9);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::FirmwareSettingsValuesRequest, ::FirmwareSettingsValuesReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1026,13 +1168,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_SetFirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodCallback(8,
+      ::grpc::Service::MarkMethodCallback(10,
           new ::grpc::internal::CallbackUnaryHandler< ::SetFirmwareSettingsValuesRequest, ::SetFirmwareSettingsValuesReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::SetFirmwareSettingsValuesRequest* request, ::SetFirmwareSettingsValuesReply* response) { return this->SetFirmwareSettingsValues(context, request, response); }));}
     void SetMessageAllocatorFor_SetFirmwareSettingsValues(
         ::grpc::MessageAllocator< ::SetFirmwareSettingsValuesRequest, ::SetFirmwareSettingsValuesReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(8);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(10);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::SetFirmwareSettingsValuesRequest, ::SetFirmwareSettingsValuesReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1053,13 +1195,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_StartMeasurement() {
-      ::grpc::Service::MarkMethodCallback(9,
+      ::grpc::Service::MarkMethodCallback(11,
           new ::grpc::internal::CallbackUnaryHandler< ::StartMeasurementRequest, ::StartMeasurementReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::StartMeasurementRequest* request, ::StartMeasurementReply* response) { return this->StartMeasurement(context, request, response); }));}
     void SetMessageAllocatorFor_StartMeasurement(
         ::grpc::MessageAllocator< ::StartMeasurementRequest, ::StartMeasurementReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(9);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(11);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::StartMeasurementRequest, ::StartMeasurementReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1080,13 +1222,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_StopMeasurement() {
-      ::grpc::Service::MarkMethodCallback(10,
+      ::grpc::Service::MarkMethodCallback(12,
           new ::grpc::internal::CallbackUnaryHandler< ::StopMeasurementRequest, ::StopMeasurementReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::StopMeasurementRequest* request, ::StopMeasurementReply* response) { return this->StopMeasurement(context, request, response); }));}
     void SetMessageAllocatorFor_StopMeasurement(
         ::grpc::MessageAllocator< ::StopMeasurementRequest, ::StopMeasurementReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(10);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(12);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::StopMeasurementRequest, ::StopMeasurementReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1107,13 +1249,13 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithCallbackMethod_StartMeasurementWithTime() {
-      ::grpc::Service::MarkMethodCallback(11,
+      ::grpc::Service::MarkMethodCallback(13,
           new ::grpc::internal::CallbackUnaryHandler< ::StartMeasurementWithTimeRequest, ::StartMeasurementWithTimeReply>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::StartMeasurementWithTimeRequest* request, ::StartMeasurementWithTimeReply* response) { return this->StartMeasurementWithTime(context, request, response); }));}
     void SetMessageAllocatorFor_StartMeasurementWithTime(
         ::grpc::MessageAllocator< ::StartMeasurementWithTimeRequest, ::StartMeasurementWithTimeReply>* allocator) {
-      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(11);
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(13);
       static_cast<::grpc::internal::CallbackUnaryHandler< ::StartMeasurementWithTimeRequest, ::StartMeasurementWithTimeReply>*>(handler)
               ->SetMessageAllocator(allocator);
     }
@@ -1128,7 +1270,7 @@ class CommandApi final {
     virtual ::grpc::ServerUnaryReactor* StartMeasurementWithTime(
       ::grpc::CallbackServerContext* /*context*/, const ::StartMeasurementWithTimeRequest* /*request*/, ::StartMeasurementWithTimeReply* /*response*/)  { return nullptr; }
   };
-  typedef WithCallbackMethod_ProtocolVersion<WithCallbackMethod_ConnectDevice<WithCallbackMethod_DisconnectDevice<WithCallbackMethod_UpdateDeviceFirmware<WithCallbackMethod_UpdateDeviceRootFS<WithCallbackMethod_RebootDevice<WithCallbackMethod_FirmwareSettingsSchema<WithCallbackMethod_FirmwareSettingsValues<WithCallbackMethod_SetFirmwareSettingsValues<WithCallbackMethod_StartMeasurement<WithCallbackMethod_StopMeasurement<WithCallbackMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > CallbackService;
+  typedef WithCallbackMethod_ProtocolVersion<WithCallbackMethod_ConnectDevice<WithCallbackMethod_DisconnectDevice<WithCallbackMethod_SetDeviceIp<WithCallbackMethod_SetFactoryParameters<WithCallbackMethod_UpdateDeviceFirmware<WithCallbackMethod_UpdateDeviceRootFS<WithCallbackMethod_RebootDevice<WithCallbackMethod_FirmwareSettingsSchema<WithCallbackMethod_FirmwareSettingsValues<WithCallbackMethod_SetFirmwareSettingsValues<WithCallbackMethod_StartMeasurement<WithCallbackMethod_StopMeasurement<WithCallbackMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > > > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
   template <class BaseClass>
   class WithGenericMethod_ProtocolVersion : public BaseClass {
@@ -1182,12 +1324,46 @@ class CommandApi final {
     }
   };
   template <class BaseClass>
+  class WithGenericMethod_SetDeviceIp : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SetDeviceIp() {
+      ::grpc::Service::MarkMethodGeneric(3);
+    }
+    ~WithGenericMethod_SetDeviceIp() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDeviceIp(::grpc::ServerContext* /*context*/, const ::SetDeviceIpRequest* /*request*/, ::SetDeviceIpReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_SetFactoryParameters : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SetFactoryParameters() {
+      ::grpc::Service::MarkMethodGeneric(4);
+    }
+    ~WithGenericMethod_SetFactoryParameters() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetFactoryParameters(::grpc::ServerContext* /*context*/, const ::SetFactoryParametersRequest* /*request*/, ::SetFactoryParametersReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
   class WithGenericMethod_UpdateDeviceFirmware : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_UpdateDeviceFirmware() {
-      ::grpc::Service::MarkMethodGeneric(3);
+      ::grpc::Service::MarkMethodGeneric(5);
     }
     ~WithGenericMethod_UpdateDeviceFirmware() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1204,7 +1380,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_UpdateDeviceRootFS() {
-      ::grpc::Service::MarkMethodGeneric(4);
+      ::grpc::Service::MarkMethodGeneric(6);
     }
     ~WithGenericMethod_UpdateDeviceRootFS() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1221,7 +1397,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_RebootDevice() {
-      ::grpc::Service::MarkMethodGeneric(5);
+      ::grpc::Service::MarkMethodGeneric(7);
     }
     ~WithGenericMethod_RebootDevice() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1238,7 +1414,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_FirmwareSettingsSchema() {
-      ::grpc::Service::MarkMethodGeneric(6);
+      ::grpc::Service::MarkMethodGeneric(8);
     }
     ~WithGenericMethod_FirmwareSettingsSchema() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1255,7 +1431,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_FirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodGeneric(7);
+      ::grpc::Service::MarkMethodGeneric(9);
     }
     ~WithGenericMethod_FirmwareSettingsValues() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1272,7 +1448,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_SetFirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodGeneric(8);
+      ::grpc::Service::MarkMethodGeneric(10);
     }
     ~WithGenericMethod_SetFirmwareSettingsValues() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1289,7 +1465,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_StartMeasurement() {
-      ::grpc::Service::MarkMethodGeneric(9);
+      ::grpc::Service::MarkMethodGeneric(11);
     }
     ~WithGenericMethod_StartMeasurement() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1306,7 +1482,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_StopMeasurement() {
-      ::grpc::Service::MarkMethodGeneric(10);
+      ::grpc::Service::MarkMethodGeneric(12);
     }
     ~WithGenericMethod_StopMeasurement() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1323,7 +1499,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithGenericMethod_StartMeasurementWithTime() {
-      ::grpc::Service::MarkMethodGeneric(11);
+      ::grpc::Service::MarkMethodGeneric(13);
     }
     ~WithGenericMethod_StartMeasurementWithTime() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1395,12 +1571,52 @@ class CommandApi final {
     }
   };
   template <class BaseClass>
+  class WithRawMethod_SetDeviceIp : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SetDeviceIp() {
+      ::grpc::Service::MarkMethodRaw(3);
+    }
+    ~WithRawMethod_SetDeviceIp() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDeviceIp(::grpc::ServerContext* /*context*/, const ::SetDeviceIpRequest* /*request*/, ::SetDeviceIpReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetDeviceIp(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_SetFactoryParameters : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SetFactoryParameters() {
+      ::grpc::Service::MarkMethodRaw(4);
+    }
+    ~WithRawMethod_SetFactoryParameters() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetFactoryParameters(::grpc::ServerContext* /*context*/, const ::SetFactoryParametersRequest* /*request*/, ::SetFactoryParametersReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSetFactoryParameters(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
   class WithRawMethod_UpdateDeviceFirmware : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_UpdateDeviceFirmware() {
-      ::grpc::Service::MarkMethodRaw(3);
+      ::grpc::Service::MarkMethodRaw(5);
     }
     ~WithRawMethod_UpdateDeviceFirmware() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1411,7 +1627,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestUpdateDeviceFirmware(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(3, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1420,7 +1636,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_UpdateDeviceRootFS() {
-      ::grpc::Service::MarkMethodRaw(4);
+      ::grpc::Service::MarkMethodRaw(6);
     }
     ~WithRawMethod_UpdateDeviceRootFS() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1431,7 +1647,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestUpdateDeviceRootFS(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(4, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1440,7 +1656,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_RebootDevice() {
-      ::grpc::Service::MarkMethodRaw(5);
+      ::grpc::Service::MarkMethodRaw(7);
     }
     ~WithRawMethod_RebootDevice() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1451,7 +1667,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestRebootDevice(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(5, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1460,7 +1676,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_FirmwareSettingsSchema() {
-      ::grpc::Service::MarkMethodRaw(6);
+      ::grpc::Service::MarkMethodRaw(8);
     }
     ~WithRawMethod_FirmwareSettingsSchema() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1471,7 +1687,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestFirmwareSettingsSchema(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(6, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1480,7 +1696,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_FirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodRaw(7);
+      ::grpc::Service::MarkMethodRaw(9);
     }
     ~WithRawMethod_FirmwareSettingsValues() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1491,7 +1707,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestFirmwareSettingsValues(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(7, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1500,7 +1716,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_SetFirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodRaw(8);
+      ::grpc::Service::MarkMethodRaw(10);
     }
     ~WithRawMethod_SetFirmwareSettingsValues() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1511,7 +1727,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestSetFirmwareSettingsValues(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(8, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1520,7 +1736,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_StartMeasurement() {
-      ::grpc::Service::MarkMethodRaw(9);
+      ::grpc::Service::MarkMethodRaw(11);
     }
     ~WithRawMethod_StartMeasurement() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1531,7 +1747,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStartMeasurement(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(9, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1540,7 +1756,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_StopMeasurement() {
-      ::grpc::Service::MarkMethodRaw(10);
+      ::grpc::Service::MarkMethodRaw(12);
     }
     ~WithRawMethod_StopMeasurement() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1551,7 +1767,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStopMeasurement(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(10, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(12, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1560,7 +1776,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawMethod_StartMeasurementWithTime() {
-      ::grpc::Service::MarkMethodRaw(11);
+      ::grpc::Service::MarkMethodRaw(13);
     }
     ~WithRawMethod_StartMeasurementWithTime() override {
       BaseClassMustBeDerivedFromService(this);
@@ -1571,7 +1787,7 @@ class CommandApi final {
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     void RequestStartMeasurementWithTime(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
-      ::grpc::Service::RequestAsyncUnary(11, context, request, response, new_call_cq, notification_cq, tag);
+      ::grpc::Service::RequestAsyncUnary(13, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
@@ -1641,12 +1857,56 @@ class CommandApi final {
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
+  class WithRawCallbackMethod_SetDeviceIp : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SetDeviceIp() {
+      ::grpc::Service::MarkMethodRawCallback(3,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetDeviceIp(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SetDeviceIp() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetDeviceIp(::grpc::ServerContext* /*context*/, const ::SetDeviceIpRequest* /*request*/, ::SetDeviceIpReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetDeviceIp(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_SetFactoryParameters : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SetFactoryParameters() {
+      ::grpc::Service::MarkMethodRawCallback(4,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetFactoryParameters(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SetFactoryParameters() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SetFactoryParameters(::grpc::ServerContext* /*context*/, const ::SetFactoryParametersRequest* /*request*/, ::SetFactoryParametersReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SetFactoryParameters(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
   class WithRawCallbackMethod_UpdateDeviceFirmware : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_UpdateDeviceFirmware() {
-      ::grpc::Service::MarkMethodRawCallback(3,
+      ::grpc::Service::MarkMethodRawCallback(5,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->UpdateDeviceFirmware(context, request, response); }));
@@ -1668,7 +1928,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_UpdateDeviceRootFS() {
-      ::grpc::Service::MarkMethodRawCallback(4,
+      ::grpc::Service::MarkMethodRawCallback(6,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->UpdateDeviceRootFS(context, request, response); }));
@@ -1690,7 +1950,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_RebootDevice() {
-      ::grpc::Service::MarkMethodRawCallback(5,
+      ::grpc::Service::MarkMethodRawCallback(7,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->RebootDevice(context, request, response); }));
@@ -1712,7 +1972,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_FirmwareSettingsSchema() {
-      ::grpc::Service::MarkMethodRawCallback(6,
+      ::grpc::Service::MarkMethodRawCallback(8,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->FirmwareSettingsSchema(context, request, response); }));
@@ -1734,7 +1994,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_FirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodRawCallback(7,
+      ::grpc::Service::MarkMethodRawCallback(9,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->FirmwareSettingsValues(context, request, response); }));
@@ -1756,7 +2016,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_SetFirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodRawCallback(8,
+      ::grpc::Service::MarkMethodRawCallback(10,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SetFirmwareSettingsValues(context, request, response); }));
@@ -1778,7 +2038,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_StartMeasurement() {
-      ::grpc::Service::MarkMethodRawCallback(9,
+      ::grpc::Service::MarkMethodRawCallback(11,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->StartMeasurement(context, request, response); }));
@@ -1800,7 +2060,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_StopMeasurement() {
-      ::grpc::Service::MarkMethodRawCallback(10,
+      ::grpc::Service::MarkMethodRawCallback(12,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->StopMeasurement(context, request, response); }));
@@ -1822,7 +2082,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithRawCallbackMethod_StartMeasurementWithTime() {
-      ::grpc::Service::MarkMethodRawCallback(11,
+      ::grpc::Service::MarkMethodRawCallback(13,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
                    ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->StartMeasurementWithTime(context, request, response); }));
@@ -1920,12 +2180,66 @@ class CommandApi final {
     virtual ::grpc::Status StreamedDisconnectDevice(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::DisconnectRequest,::DisconnectReply>* server_unary_streamer) = 0;
   };
   template <class BaseClass>
+  class WithStreamedUnaryMethod_SetDeviceIp : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SetDeviceIp() {
+      ::grpc::Service::MarkMethodStreamed(3,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::SetDeviceIpRequest, ::SetDeviceIpReply>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::SetDeviceIpRequest, ::SetDeviceIpReply>* streamer) {
+                       return this->StreamedSetDeviceIp(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SetDeviceIp() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SetDeviceIp(::grpc::ServerContext* /*context*/, const ::SetDeviceIpRequest* /*request*/, ::SetDeviceIpReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSetDeviceIp(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::SetDeviceIpRequest,::SetDeviceIpReply>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_SetFactoryParameters : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SetFactoryParameters() {
+      ::grpc::Service::MarkMethodStreamed(4,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::SetFactoryParametersRequest, ::SetFactoryParametersReply>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::SetFactoryParametersRequest, ::SetFactoryParametersReply>* streamer) {
+                       return this->StreamedSetFactoryParameters(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SetFactoryParameters() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SetFactoryParameters(::grpc::ServerContext* /*context*/, const ::SetFactoryParametersRequest* /*request*/, ::SetFactoryParametersReply* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSetFactoryParameters(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::SetFactoryParametersRequest,::SetFactoryParametersReply>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
   class WithStreamedUnaryMethod_UpdateDeviceFirmware : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_UpdateDeviceFirmware() {
-      ::grpc::Service::MarkMethodStreamed(3,
+      ::grpc::Service::MarkMethodStreamed(5,
         new ::grpc::internal::StreamedUnaryHandler<
           ::FirmwareUpdateRequest, ::FirmwareUpdateReply>(
             [this](::grpc::ServerContext* context,
@@ -1952,7 +2266,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_UpdateDeviceRootFS() {
-      ::grpc::Service::MarkMethodStreamed(4,
+      ::grpc::Service::MarkMethodStreamed(6,
         new ::grpc::internal::StreamedUnaryHandler<
           ::DeviceRootFSUpdateRequest, ::DeviceRootFSUpdateReply>(
             [this](::grpc::ServerContext* context,
@@ -1979,7 +2293,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_RebootDevice() {
-      ::grpc::Service::MarkMethodStreamed(5,
+      ::grpc::Service::MarkMethodStreamed(7,
         new ::grpc::internal::StreamedUnaryHandler<
           ::RebootRequest, ::RebootReply>(
             [this](::grpc::ServerContext* context,
@@ -2006,7 +2320,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_FirmwareSettingsSchema() {
-      ::grpc::Service::MarkMethodStreamed(6,
+      ::grpc::Service::MarkMethodStreamed(8,
         new ::grpc::internal::StreamedUnaryHandler<
           ::FirmwareSettingsSchemaRequest, ::FirmwareSettingsSchemaReply>(
             [this](::grpc::ServerContext* context,
@@ -2033,7 +2347,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_FirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodStreamed(7,
+      ::grpc::Service::MarkMethodStreamed(9,
         new ::grpc::internal::StreamedUnaryHandler<
           ::FirmwareSettingsValuesRequest, ::FirmwareSettingsValuesReply>(
             [this](::grpc::ServerContext* context,
@@ -2060,7 +2374,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_SetFirmwareSettingsValues() {
-      ::grpc::Service::MarkMethodStreamed(8,
+      ::grpc::Service::MarkMethodStreamed(10,
         new ::grpc::internal::StreamedUnaryHandler<
           ::SetFirmwareSettingsValuesRequest, ::SetFirmwareSettingsValuesReply>(
             [this](::grpc::ServerContext* context,
@@ -2087,7 +2401,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_StartMeasurement() {
-      ::grpc::Service::MarkMethodStreamed(9,
+      ::grpc::Service::MarkMethodStreamed(11,
         new ::grpc::internal::StreamedUnaryHandler<
           ::StartMeasurementRequest, ::StartMeasurementReply>(
             [this](::grpc::ServerContext* context,
@@ -2114,7 +2428,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_StopMeasurement() {
-      ::grpc::Service::MarkMethodStreamed(10,
+      ::grpc::Service::MarkMethodStreamed(12,
         new ::grpc::internal::StreamedUnaryHandler<
           ::StopMeasurementRequest, ::StopMeasurementReply>(
             [this](::grpc::ServerContext* context,
@@ -2141,7 +2455,7 @@ class CommandApi final {
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
     WithStreamedUnaryMethod_StartMeasurementWithTime() {
-      ::grpc::Service::MarkMethodStreamed(11,
+      ::grpc::Service::MarkMethodStreamed(13,
         new ::grpc::internal::StreamedUnaryHandler<
           ::StartMeasurementWithTimeRequest, ::StartMeasurementWithTimeReply>(
             [this](::grpc::ServerContext* context,
@@ -2162,9 +2476,9 @@ class CommandApi final {
     // replace default version of method with streamed unary
     virtual ::grpc::Status StreamedStartMeasurementWithTime(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::StartMeasurementWithTimeRequest,::StartMeasurementWithTimeReply>* server_unary_streamer) = 0;
   };
-  typedef WithStreamedUnaryMethod_ProtocolVersion<WithStreamedUnaryMethod_ConnectDevice<WithStreamedUnaryMethod_DisconnectDevice<WithStreamedUnaryMethod_UpdateDeviceFirmware<WithStreamedUnaryMethod_UpdateDeviceRootFS<WithStreamedUnaryMethod_RebootDevice<WithStreamedUnaryMethod_FirmwareSettingsSchema<WithStreamedUnaryMethod_FirmwareSettingsValues<WithStreamedUnaryMethod_SetFirmwareSettingsValues<WithStreamedUnaryMethod_StartMeasurement<WithStreamedUnaryMethod_StopMeasurement<WithStreamedUnaryMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > StreamedUnaryService;
+  typedef WithStreamedUnaryMethod_ProtocolVersion<WithStreamedUnaryMethod_ConnectDevice<WithStreamedUnaryMethod_DisconnectDevice<WithStreamedUnaryMethod_SetDeviceIp<WithStreamedUnaryMethod_SetFactoryParameters<WithStreamedUnaryMethod_UpdateDeviceFirmware<WithStreamedUnaryMethod_UpdateDeviceRootFS<WithStreamedUnaryMethod_RebootDevice<WithStreamedUnaryMethod_FirmwareSettingsSchema<WithStreamedUnaryMethod_FirmwareSettingsValues<WithStreamedUnaryMethod_SetFirmwareSettingsValues<WithStreamedUnaryMethod_StartMeasurement<WithStreamedUnaryMethod_StopMeasurement<WithStreamedUnaryMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > > > StreamedUnaryService;
   typedef Service SplitStreamedService;
-  typedef WithStreamedUnaryMethod_ProtocolVersion<WithStreamedUnaryMethod_ConnectDevice<WithStreamedUnaryMethod_DisconnectDevice<WithStreamedUnaryMethod_UpdateDeviceFirmware<WithStreamedUnaryMethod_UpdateDeviceRootFS<WithStreamedUnaryMethod_RebootDevice<WithStreamedUnaryMethod_FirmwareSettingsSchema<WithStreamedUnaryMethod_FirmwareSettingsValues<WithStreamedUnaryMethod_SetFirmwareSettingsValues<WithStreamedUnaryMethod_StartMeasurement<WithStreamedUnaryMethod_StopMeasurement<WithStreamedUnaryMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > StreamedService;
+  typedef WithStreamedUnaryMethod_ProtocolVersion<WithStreamedUnaryMethod_ConnectDevice<WithStreamedUnaryMethod_DisconnectDevice<WithStreamedUnaryMethod_SetDeviceIp<WithStreamedUnaryMethod_SetFactoryParameters<WithStreamedUnaryMethod_UpdateDeviceFirmware<WithStreamedUnaryMethod_UpdateDeviceRootFS<WithStreamedUnaryMethod_RebootDevice<WithStreamedUnaryMethod_FirmwareSettingsSchema<WithStreamedUnaryMethod_FirmwareSettingsValues<WithStreamedUnaryMethod_SetFirmwareSettingsValues<WithStreamedUnaryMethod_StartMeasurement<WithStreamedUnaryMethod_StopMeasurement<WithStreamedUnaryMethod_StartMeasurementWithTime<Service > > > > > > > > > > > > > > StreamedService;
 };
 
 

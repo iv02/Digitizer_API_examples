@@ -76,6 +76,33 @@ message DisconnectReply
     DisconnectReplyStatus status = 2;
 };
 
+message SetDeviceIpRequest
+{
+    uint32 timestamp = 1;
+    string softwareId = 2;
+    string ip4 = 3;
+    string gateway = 4;
+    string subnetMask = 5;
+};
+
+message SetDeviceIpReply
+{
+    ConfirmType confirm = 1;
+};
+
+message SetFactoryParametersRequest
+{
+    uint32 timestamp = 1;
+    string softwareId = 2;
+    uint32 serialNumber = 3;
+    uint32 platformId = 4;
+};
+
+message SetFactoryParametersReply
+{
+    ConfirmType confirm = 1;
+};
+
 //[FIRMWARE UPDATE]
 
 enum RootFSUpdateType
@@ -104,6 +131,7 @@ message FirmwareUpdateRequest
     string version = 6;
     string date = 7;
     string description = 8;
+    uint32 platformId = 9;
 };
 
 message FirmwareUpdateReply
@@ -182,6 +210,20 @@ message DiscoverBroadcastMessage
     uint32 port_command = 3;
     uint32 port_connection = 4;
     DeviceInfo device_info = 5;
+}
+
+enum EmergencyCommandType
+{
+    EMERGENCY_COMMAND_UNKNOWN = 0;
+    EMERGENCY_RESET_NETWORK_SETTINGS = 1;
+}
+
+message EmergencyBroadcastMessage
+{
+    uint64 timestamp = 1;
+    string softwareId = 2;
+    uint32 deviceId = 3;
+    EmergencyCommandType command = 4;
 }
 
 //[FIRMWARE SETTINGS]
@@ -265,6 +307,8 @@ service CommandApi {
     rpc ProtocolVersion (ProtocolVersionRequest) returns (ProtocolVersionReply) {}
     rpc ConnectDevice (ConnectRequest) returns (ConnectReply) {}
     rpc DisconnectDevice (DisconnectRequest) returns (DisconnectReply) {}
+    rpc SetDeviceIp (SetDeviceIpRequest) returns (SetDeviceIpReply) {}
+    rpc SetFactoryParameters (SetFactoryParametersRequest) returns (SetFactoryParametersReply) {}
 
     rpc UpdateDeviceFirmware (FirmwareUpdateRequest) returns (FirmwareUpdateReply){}
     rpc UpdateDeviceRootFS (DeviceRootFSUpdateRequest) returns (DeviceRootFSUpdateReply){}

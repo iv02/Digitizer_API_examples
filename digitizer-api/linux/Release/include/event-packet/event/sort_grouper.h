@@ -13,6 +13,7 @@
 
 #include <array>
 #include <memory>
+#include <optional>
 #include <queue>
 #include <vector>
 
@@ -33,6 +34,7 @@ class SortGrouper final : public QObject
   public slots:
     void onParsedEvents(const ParsedEventList &events);
     void onIdleTick();
+    void resetMeasurementStartChecks();
 
   private:
     struct GreaterRtc
@@ -51,6 +53,7 @@ class SortGrouper final : public QObject
     void flushStuck();
     void emitGroups();
     void resetContracts();
+    void inspectMeasurementStart(const ParsedEvent &event);
 
     [[nodiscard]] WaveformNetworkPacket deserializeWaveform(const ParsedEvent &event) const;
     [[nodiscard]] ParsedEvent storeWaveformEvent(const WaveformNetworkPacket &waveform, EventPacketType packetType);
@@ -62,6 +65,9 @@ class SortGrouper final : public QObject
     quint64 m_maxRtcSeen{0};
     ParsingMode m_parsingMode{ParsingMode::Normal};
     int m_idleCycles{0};
+    bool m_hasMeasurementPackets{false};
+    std::optional<quint64> m_measurementStartRtc;
+    std::optional<quint64> m_minMeasurementRtc;
 
     std::priority_queue<ParsedEvent, std::vector<ParsedEvent>, GreaterRtc> m_queue;
     std::unique_ptr<SplitUpPacketAssembler> m_splitUpAssembler;

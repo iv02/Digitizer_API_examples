@@ -74,6 +74,9 @@ extern DisconnectRequestDefaultTypeInternal _DisconnectRequest_default_instance_
 class DiscoverBroadcastMessage;
 struct DiscoverBroadcastMessageDefaultTypeInternal;
 extern DiscoverBroadcastMessageDefaultTypeInternal _DiscoverBroadcastMessage_default_instance_;
+class EmergencyBroadcastMessage;
+struct EmergencyBroadcastMessageDefaultTypeInternal;
+extern EmergencyBroadcastMessageDefaultTypeInternal _EmergencyBroadcastMessage_default_instance_;
 class FirmwareSettingsSchemaReply;
 struct FirmwareSettingsSchemaReplyDefaultTypeInternal;
 extern FirmwareSettingsSchemaReplyDefaultTypeInternal _FirmwareSettingsSchemaReply_default_instance_;
@@ -119,6 +122,18 @@ extern RebootReplyDefaultTypeInternal _RebootReply_default_instance_;
 class RebootRequest;
 struct RebootRequestDefaultTypeInternal;
 extern RebootRequestDefaultTypeInternal _RebootRequest_default_instance_;
+class SetDeviceIpReply;
+struct SetDeviceIpReplyDefaultTypeInternal;
+extern SetDeviceIpReplyDefaultTypeInternal _SetDeviceIpReply_default_instance_;
+class SetDeviceIpRequest;
+struct SetDeviceIpRequestDefaultTypeInternal;
+extern SetDeviceIpRequestDefaultTypeInternal _SetDeviceIpRequest_default_instance_;
+class SetFactoryParametersReply;
+struct SetFactoryParametersReplyDefaultTypeInternal;
+extern SetFactoryParametersReplyDefaultTypeInternal _SetFactoryParametersReply_default_instance_;
+class SetFactoryParametersRequest;
+struct SetFactoryParametersRequestDefaultTypeInternal;
+extern SetFactoryParametersRequestDefaultTypeInternal _SetFactoryParametersRequest_default_instance_;
 class SetFirmwareSettingsValuesReply;
 struct SetFirmwareSettingsValuesReplyDefaultTypeInternal;
 extern SetFirmwareSettingsValuesReplyDefaultTypeInternal _SetFirmwareSettingsValuesReply_default_instance_;
@@ -282,6 +297,39 @@ inline bool RootFSUpdateType_Parse(absl::string_view name, RootFSUpdateType* val
   return ::google::protobuf::internal::ParseNamedEnum<RootFSUpdateType>(
       RootFSUpdateType_descriptor(), name, value);
 }
+enum EmergencyCommandType : int {
+  EMERGENCY_COMMAND_UNKNOWN = 0,
+  EMERGENCY_RESET_NETWORK_SETTINGS = 1,
+  EmergencyCommandType_INT_MIN_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::min(),
+  EmergencyCommandType_INT_MAX_SENTINEL_DO_NOT_USE_ =
+      std::numeric_limits<::int32_t>::max(),
+};
+
+bool EmergencyCommandType_IsValid(int value);
+extern const uint32_t EmergencyCommandType_internal_data_[];
+constexpr EmergencyCommandType EmergencyCommandType_MIN = static_cast<EmergencyCommandType>(0);
+constexpr EmergencyCommandType EmergencyCommandType_MAX = static_cast<EmergencyCommandType>(1);
+constexpr int EmergencyCommandType_ARRAYSIZE = 1 + 1;
+const ::google::protobuf::EnumDescriptor*
+EmergencyCommandType_descriptor();
+template <typename T>
+const std::string& EmergencyCommandType_Name(T value) {
+  static_assert(std::is_same<T, EmergencyCommandType>::value ||
+                    std::is_integral<T>::value,
+                "Incorrect type passed to EmergencyCommandType_Name().");
+  return EmergencyCommandType_Name(static_cast<EmergencyCommandType>(value));
+}
+template <>
+inline const std::string& EmergencyCommandType_Name(EmergencyCommandType value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<EmergencyCommandType_descriptor,
+                                                 0, 1>(
+      static_cast<int>(value));
+}
+inline bool EmergencyCommandType_Parse(absl::string_view name, EmergencyCommandType* value) {
+  return ::google::protobuf::internal::ParseNamedEnum<EmergencyCommandType>(
+      EmergencyCommandType_descriptor(), name, value);
+}
 
 // ===================================================================
 
@@ -343,7 +391,7 @@ class StopMeasurementRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const StopMeasurementRequest*>(
         &_StopMeasurementRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 27;
+  static constexpr int kIndexInFileMessages = 32;
   friend void swap(StopMeasurementRequest& a, StopMeasurementRequest& b) { a.Swap(&b); }
   inline void Swap(StopMeasurementRequest* other) {
     if (other == this) return;
@@ -549,7 +597,7 @@ class StopMeasurementReply final : public ::google::protobuf::Message
     return reinterpret_cast<const StopMeasurementReply*>(
         &_StopMeasurementReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 28;
+  static constexpr int kIndexInFileMessages = 33;
   friend void swap(StopMeasurementReply& a, StopMeasurementReply& b) { a.Swap(&b); }
   inline void Swap(StopMeasurementReply* other) {
     if (other == this) return;
@@ -737,7 +785,7 @@ class StartMeasurementWithTimeRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const StartMeasurementWithTimeRequest*>(
         &_StartMeasurementWithTimeRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 29;
+  static constexpr int kIndexInFileMessages = 34;
   friend void swap(StartMeasurementWithTimeRequest& a, StartMeasurementWithTimeRequest& b) { a.Swap(&b); }
   inline void Swap(StartMeasurementWithTimeRequest* other) {
     if (other == this) return;
@@ -955,7 +1003,7 @@ class StartMeasurementWithTimeReply final : public ::google::protobuf::Message
     return reinterpret_cast<const StartMeasurementWithTimeReply*>(
         &_StartMeasurementWithTimeReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 30;
+  static constexpr int kIndexInFileMessages = 35;
   friend void swap(StartMeasurementWithTimeReply& a, StartMeasurementWithTimeReply& b) { a.Swap(&b); }
   inline void Swap(StartMeasurementWithTimeReply* other) {
     if (other == this) return;
@@ -1143,7 +1191,7 @@ class StartMeasurementRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const StartMeasurementRequest*>(
         &_StartMeasurementRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 25;
+  static constexpr int kIndexInFileMessages = 30;
   friend void swap(StartMeasurementRequest& a, StartMeasurementRequest& b) { a.Swap(&b); }
   inline void Swap(StartMeasurementRequest* other) {
     if (other == this) return;
@@ -1349,7 +1397,7 @@ class StartMeasurementReply final : public ::google::protobuf::Message
     return reinterpret_cast<const StartMeasurementReply*>(
         &_StartMeasurementReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 26;
+  static constexpr int kIndexInFileMessages = 31;
   friend void swap(StartMeasurementReply& a, StartMeasurementReply& b) { a.Swap(&b); }
   inline void Swap(StartMeasurementReply* other) {
     if (other == this) return;
@@ -1537,7 +1585,7 @@ class SetFirmwareSettingsValuesRequest final : public ::google::protobuf::Messag
     return reinterpret_cast<const SetFirmwareSettingsValuesRequest*>(
         &_SetFirmwareSettingsValuesRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 23;
+  static constexpr int kIndexInFileMessages = 28;
   friend void swap(SetFirmwareSettingsValuesRequest& a, SetFirmwareSettingsValuesRequest& b) { a.Swap(&b); }
   inline void Swap(SetFirmwareSettingsValuesRequest* other) {
     if (other == this) return;
@@ -1761,7 +1809,7 @@ class SetFirmwareSettingsValuesReply final : public ::google::protobuf::Message
     return reinterpret_cast<const SetFirmwareSettingsValuesReply*>(
         &_SetFirmwareSettingsValuesReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 24;
+  static constexpr int kIndexInFileMessages = 29;
   friend void swap(SetFirmwareSettingsValuesReply& a, SetFirmwareSettingsValuesReply& b) { a.Swap(&b); }
   inline void Swap(SetFirmwareSettingsValuesReply* other) {
     if (other == this) return;
@@ -1894,6 +1942,872 @@ class SetFirmwareSettingsValuesReply final : public ::google::protobuf::Message
 };
 // -------------------------------------------------------------------
 
+class SetFactoryParametersRequest final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:SetFactoryParametersRequest) */ {
+ public:
+  inline SetFactoryParametersRequest() : SetFactoryParametersRequest(nullptr) {}
+  ~SetFactoryParametersRequest() PROTOBUF_FINAL;
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetFactoryParametersRequest(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetFactoryParametersRequest(const SetFactoryParametersRequest& from) : SetFactoryParametersRequest(nullptr, from) {}
+  inline SetFactoryParametersRequest(SetFactoryParametersRequest&& from) noexcept
+      : SetFactoryParametersRequest(nullptr, std::move(from)) {}
+  inline SetFactoryParametersRequest& operator=(const SetFactoryParametersRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetFactoryParametersRequest& operator=(SetFactoryParametersRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetArena() == from.GetArena()
+#ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetArena() != nullptr
+#endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetFactoryParametersRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetFactoryParametersRequest* internal_default_instance() {
+    return reinterpret_cast<const SetFactoryParametersRequest*>(
+        &_SetFactoryParametersRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 10;
+  friend void swap(SetFactoryParametersRequest& a, SetFactoryParametersRequest& b) { a.Swap(&b); }
+  inline void Swap(SetFactoryParametersRequest* other) {
+    if (other == this) return;
+#ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() != nullptr && GetArena() == other->GetArena()) {
+#else   // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() == other->GetArena()) {
+#endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetFactoryParametersRequest* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetFactoryParametersRequest* New(::google::protobuf::Arena* arena = nullptr) const PROTOBUF_FINAL {
+    return ::google::protobuf::Message::DefaultConstruct<SetFactoryParametersRequest>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SetFactoryParametersRequest& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SetFactoryParametersRequest& from) { SetFactoryParametersRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void InternalSwap(SetFactoryParametersRequest* other);
+ private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() { return "SetFactoryParametersRequest"; }
+
+ protected:
+  explicit SetFactoryParametersRequest(::google::protobuf::Arena* arena);
+  SetFactoryParametersRequest(::google::protobuf::Arena* arena, const SetFactoryParametersRequest& from);
+  SetFactoryParametersRequest(::google::protobuf::Arena* arena, SetFactoryParametersRequest&& from) noexcept
+      : SetFactoryParametersRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::Message::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static const ::google::protobuf::Message::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSoftwareIdFieldNumber = 2,
+    kTimestampFieldNumber = 1,
+    kSerialNumberFieldNumber = 3,
+    kPlatformIdFieldNumber = 4,
+  };
+  // string softwareId = 2;
+  void clear_softwareid() ;
+  const std::string& softwareid() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_softwareid(Arg_&& arg, Args_... args);
+  std::string* mutable_softwareid();
+  PROTOBUF_NODISCARD std::string* release_softwareid();
+  void set_allocated_softwareid(std::string* value);
+
+  private:
+  const std::string& _internal_softwareid() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_softwareid(
+      const std::string& value);
+  std::string* _internal_mutable_softwareid();
+
+  public:
+  // uint32 timestamp = 1;
+  void clear_timestamp() ;
+  ::uint32_t timestamp() const;
+  void set_timestamp(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_timestamp() const;
+  void _internal_set_timestamp(::uint32_t value);
+
+  public:
+  // uint32 serialNumber = 3;
+  void clear_serialnumber() ;
+  ::uint32_t serialnumber() const;
+  void set_serialnumber(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_serialnumber() const;
+  void _internal_set_serialnumber(::uint32_t value);
+
+  public:
+  // uint32 platformId = 4;
+  void clear_platformid() ;
+  ::uint32_t platformid() const;
+  void set_platformid(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_platformid() const;
+  void _internal_set_platformid(::uint32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:SetFactoryParametersRequest)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      2, 4, 0,
+      46, 2>
+      _table_;
+
+  static constexpr const void* _raw_default_instance_ =
+      &_SetFactoryParametersRequest_default_instance_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetFactoryParametersRequest& from_msg);
+    ::google::protobuf::internal::ArenaStringPtr softwareid_;
+    ::uint32_t timestamp_;
+    ::uint32_t serialnumber_;
+    ::uint32_t platformid_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_api_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SetFactoryParametersReply final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:SetFactoryParametersReply) */ {
+ public:
+  inline SetFactoryParametersReply() : SetFactoryParametersReply(nullptr) {}
+  ~SetFactoryParametersReply() PROTOBUF_FINAL;
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetFactoryParametersReply(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetFactoryParametersReply(const SetFactoryParametersReply& from) : SetFactoryParametersReply(nullptr, from) {}
+  inline SetFactoryParametersReply(SetFactoryParametersReply&& from) noexcept
+      : SetFactoryParametersReply(nullptr, std::move(from)) {}
+  inline SetFactoryParametersReply& operator=(const SetFactoryParametersReply& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetFactoryParametersReply& operator=(SetFactoryParametersReply&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetArena() == from.GetArena()
+#ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetArena() != nullptr
+#endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetFactoryParametersReply& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetFactoryParametersReply* internal_default_instance() {
+    return reinterpret_cast<const SetFactoryParametersReply*>(
+        &_SetFactoryParametersReply_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 11;
+  friend void swap(SetFactoryParametersReply& a, SetFactoryParametersReply& b) { a.Swap(&b); }
+  inline void Swap(SetFactoryParametersReply* other) {
+    if (other == this) return;
+#ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() != nullptr && GetArena() == other->GetArena()) {
+#else   // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() == other->GetArena()) {
+#endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetFactoryParametersReply* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetFactoryParametersReply* New(::google::protobuf::Arena* arena = nullptr) const PROTOBUF_FINAL {
+    return ::google::protobuf::Message::DefaultConstruct<SetFactoryParametersReply>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SetFactoryParametersReply& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SetFactoryParametersReply& from) { SetFactoryParametersReply::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void InternalSwap(SetFactoryParametersReply* other);
+ private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() { return "SetFactoryParametersReply"; }
+
+ protected:
+  explicit SetFactoryParametersReply(::google::protobuf::Arena* arena);
+  SetFactoryParametersReply(::google::protobuf::Arena* arena, const SetFactoryParametersReply& from);
+  SetFactoryParametersReply(::google::protobuf::Arena* arena, SetFactoryParametersReply&& from) noexcept
+      : SetFactoryParametersReply(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::Message::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static const ::google::protobuf::Message::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kConfirmFieldNumber = 1,
+  };
+  // .ConfirmType confirm = 1;
+  void clear_confirm() ;
+  ::ConfirmType confirm() const;
+  void set_confirm(::ConfirmType value);
+
+  private:
+  ::ConfirmType _internal_confirm() const;
+  void _internal_set_confirm(::ConfirmType value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:SetFactoryParametersReply)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      0, 1, 0,
+      0, 2>
+      _table_;
+
+  static constexpr const void* _raw_default_instance_ =
+      &_SetFactoryParametersReply_default_instance_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetFactoryParametersReply& from_msg);
+    int confirm_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_api_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SetDeviceIpRequest final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:SetDeviceIpRequest) */ {
+ public:
+  inline SetDeviceIpRequest() : SetDeviceIpRequest(nullptr) {}
+  ~SetDeviceIpRequest() PROTOBUF_FINAL;
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetDeviceIpRequest(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetDeviceIpRequest(const SetDeviceIpRequest& from) : SetDeviceIpRequest(nullptr, from) {}
+  inline SetDeviceIpRequest(SetDeviceIpRequest&& from) noexcept
+      : SetDeviceIpRequest(nullptr, std::move(from)) {}
+  inline SetDeviceIpRequest& operator=(const SetDeviceIpRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetDeviceIpRequest& operator=(SetDeviceIpRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetArena() == from.GetArena()
+#ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetArena() != nullptr
+#endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetDeviceIpRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetDeviceIpRequest* internal_default_instance() {
+    return reinterpret_cast<const SetDeviceIpRequest*>(
+        &_SetDeviceIpRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 8;
+  friend void swap(SetDeviceIpRequest& a, SetDeviceIpRequest& b) { a.Swap(&b); }
+  inline void Swap(SetDeviceIpRequest* other) {
+    if (other == this) return;
+#ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() != nullptr && GetArena() == other->GetArena()) {
+#else   // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() == other->GetArena()) {
+#endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetDeviceIpRequest* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetDeviceIpRequest* New(::google::protobuf::Arena* arena = nullptr) const PROTOBUF_FINAL {
+    return ::google::protobuf::Message::DefaultConstruct<SetDeviceIpRequest>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SetDeviceIpRequest& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SetDeviceIpRequest& from) { SetDeviceIpRequest::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void InternalSwap(SetDeviceIpRequest* other);
+ private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() { return "SetDeviceIpRequest"; }
+
+ protected:
+  explicit SetDeviceIpRequest(::google::protobuf::Arena* arena);
+  SetDeviceIpRequest(::google::protobuf::Arena* arena, const SetDeviceIpRequest& from);
+  SetDeviceIpRequest(::google::protobuf::Arena* arena, SetDeviceIpRequest&& from) noexcept
+      : SetDeviceIpRequest(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::Message::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static const ::google::protobuf::Message::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSoftwareIdFieldNumber = 2,
+    kIp4FieldNumber = 3,
+    kGatewayFieldNumber = 4,
+    kSubnetMaskFieldNumber = 5,
+    kTimestampFieldNumber = 1,
+  };
+  // string softwareId = 2;
+  void clear_softwareid() ;
+  const std::string& softwareid() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_softwareid(Arg_&& arg, Args_... args);
+  std::string* mutable_softwareid();
+  PROTOBUF_NODISCARD std::string* release_softwareid();
+  void set_allocated_softwareid(std::string* value);
+
+  private:
+  const std::string& _internal_softwareid() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_softwareid(
+      const std::string& value);
+  std::string* _internal_mutable_softwareid();
+
+  public:
+  // string ip4 = 3;
+  void clear_ip4() ;
+  const std::string& ip4() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_ip4(Arg_&& arg, Args_... args);
+  std::string* mutable_ip4();
+  PROTOBUF_NODISCARD std::string* release_ip4();
+  void set_allocated_ip4(std::string* value);
+
+  private:
+  const std::string& _internal_ip4() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_ip4(
+      const std::string& value);
+  std::string* _internal_mutable_ip4();
+
+  public:
+  // string gateway = 4;
+  void clear_gateway() ;
+  const std::string& gateway() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_gateway(Arg_&& arg, Args_... args);
+  std::string* mutable_gateway();
+  PROTOBUF_NODISCARD std::string* release_gateway();
+  void set_allocated_gateway(std::string* value);
+
+  private:
+  const std::string& _internal_gateway() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_gateway(
+      const std::string& value);
+  std::string* _internal_mutable_gateway();
+
+  public:
+  // string subnetMask = 5;
+  void clear_subnetmask() ;
+  const std::string& subnetmask() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_subnetmask(Arg_&& arg, Args_... args);
+  std::string* mutable_subnetmask();
+  PROTOBUF_NODISCARD std::string* release_subnetmask();
+  void set_allocated_subnetmask(std::string* value);
+
+  private:
+  const std::string& _internal_subnetmask() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_subnetmask(
+      const std::string& value);
+  std::string* _internal_mutable_subnetmask();
+
+  public:
+  // uint32 timestamp = 1;
+  void clear_timestamp() ;
+  ::uint32_t timestamp() const;
+  void set_timestamp(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_timestamp() const;
+  void _internal_set_timestamp(::uint32_t value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:SetDeviceIpRequest)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      3, 5, 0,
+      57, 2>
+      _table_;
+
+  static constexpr const void* _raw_default_instance_ =
+      &_SetDeviceIpRequest_default_instance_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetDeviceIpRequest& from_msg);
+    ::google::protobuf::internal::ArenaStringPtr softwareid_;
+    ::google::protobuf::internal::ArenaStringPtr ip4_;
+    ::google::protobuf::internal::ArenaStringPtr gateway_;
+    ::google::protobuf::internal::ArenaStringPtr subnetmask_;
+    ::uint32_t timestamp_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_api_2eproto;
+};
+// -------------------------------------------------------------------
+
+class SetDeviceIpReply final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:SetDeviceIpReply) */ {
+ public:
+  inline SetDeviceIpReply() : SetDeviceIpReply(nullptr) {}
+  ~SetDeviceIpReply() PROTOBUF_FINAL;
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR SetDeviceIpReply(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline SetDeviceIpReply(const SetDeviceIpReply& from) : SetDeviceIpReply(nullptr, from) {}
+  inline SetDeviceIpReply(SetDeviceIpReply&& from) noexcept
+      : SetDeviceIpReply(nullptr, std::move(from)) {}
+  inline SetDeviceIpReply& operator=(const SetDeviceIpReply& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline SetDeviceIpReply& operator=(SetDeviceIpReply&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetArena() == from.GetArena()
+#ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetArena() != nullptr
+#endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const SetDeviceIpReply& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const SetDeviceIpReply* internal_default_instance() {
+    return reinterpret_cast<const SetDeviceIpReply*>(
+        &_SetDeviceIpReply_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 9;
+  friend void swap(SetDeviceIpReply& a, SetDeviceIpReply& b) { a.Swap(&b); }
+  inline void Swap(SetDeviceIpReply* other) {
+    if (other == this) return;
+#ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() != nullptr && GetArena() == other->GetArena()) {
+#else   // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() == other->GetArena()) {
+#endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(SetDeviceIpReply* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  SetDeviceIpReply* New(::google::protobuf::Arena* arena = nullptr) const PROTOBUF_FINAL {
+    return ::google::protobuf::Message::DefaultConstruct<SetDeviceIpReply>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const SetDeviceIpReply& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const SetDeviceIpReply& from) { SetDeviceIpReply::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void InternalSwap(SetDeviceIpReply* other);
+ private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() { return "SetDeviceIpReply"; }
+
+ protected:
+  explicit SetDeviceIpReply(::google::protobuf::Arena* arena);
+  SetDeviceIpReply(::google::protobuf::Arena* arena, const SetDeviceIpReply& from);
+  SetDeviceIpReply(::google::protobuf::Arena* arena, SetDeviceIpReply&& from) noexcept
+      : SetDeviceIpReply(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::Message::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static const ::google::protobuf::Message::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kConfirmFieldNumber = 1,
+  };
+  // .ConfirmType confirm = 1;
+  void clear_confirm() ;
+  ::ConfirmType confirm() const;
+  void set_confirm(::ConfirmType value);
+
+  private:
+  ::ConfirmType _internal_confirm() const;
+  void _internal_set_confirm(::ConfirmType value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:SetDeviceIpReply)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      0, 1, 0,
+      0, 2>
+      _table_;
+
+  static constexpr const void* _raw_default_instance_ =
+      &_SetDeviceIpReply_default_instance_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const SetDeviceIpReply& from_msg);
+    int confirm_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_api_2eproto;
+};
+// -------------------------------------------------------------------
+
 class RebootRequest final : public ::google::protobuf::Message
 /* @@protoc_insertion_point(class_definition:RebootRequest) */ {
  public:
@@ -1949,7 +2863,7 @@ class RebootRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const RebootRequest*>(
         &_RebootRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 13;
+  static constexpr int kIndexInFileMessages = 17;
   friend void swap(RebootRequest& a, RebootRequest& b) { a.Swap(&b); }
   inline void Swap(RebootRequest* other) {
     if (other == this) return;
@@ -2155,7 +3069,7 @@ class RebootReply final : public ::google::protobuf::Message
     return reinterpret_cast<const RebootReply*>(
         &_RebootReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 14;
+  static constexpr int kIndexInFileMessages = 18;
   friend void swap(RebootReply& a, RebootReply& b) { a.Swap(&b); }
   inline void Swap(RebootReply* other) {
     if (other == this) return;
@@ -2773,7 +3687,7 @@ class ProtocolVersion final : public ::google::protobuf::Message
     return reinterpret_cast<const ProtocolVersion*>(
         &_ProtocolVersion_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 15;
+  static constexpr int kIndexInFileMessages = 19;
   friend void swap(ProtocolVersion& a, ProtocolVersion& b) { a.Swap(&b); }
   inline void Swap(ProtocolVersion* other) {
     if (other == this) return;
@@ -3409,7 +4323,7 @@ class HardwareInfo final : public ::google::protobuf::Message
     return reinterpret_cast<const HardwareInfo*>(
         &_HardwareInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 16;
+  static constexpr int kIndexInFileMessages = 20;
   friend void swap(HardwareInfo& a, HardwareInfo& b) { a.Swap(&b); }
   inline void Swap(HardwareInfo* other) {
     if (other == this) return;
@@ -3621,7 +4535,7 @@ class FirmwareUpdateRequest_FPGAFirmware final : public ::google::protobuf::Mess
     return reinterpret_cast<const FirmwareUpdateRequest_FPGAFirmware*>(
         &_FirmwareUpdateRequest_FPGAFirmware_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
+  static constexpr int kIndexInFileMessages = 12;
   friend void swap(FirmwareUpdateRequest_FPGAFirmware& a, FirmwareUpdateRequest_FPGAFirmware& b) { a.Swap(&b); }
   inline void Swap(FirmwareUpdateRequest_FPGAFirmware* other) {
     if (other == this) return;
@@ -3869,7 +4783,7 @@ class FirmwareUpdateReply final : public ::google::protobuf::Message
     return reinterpret_cast<const FirmwareUpdateReply*>(
         &_FirmwareUpdateReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 10;
+  static constexpr int kIndexInFileMessages = 14;
   friend void swap(FirmwareUpdateReply& a, FirmwareUpdateReply& b) { a.Swap(&b); }
   inline void Swap(FirmwareUpdateReply* other) {
     if (other == this) return;
@@ -4057,7 +4971,7 @@ class FirmwareSettingsValuesRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const FirmwareSettingsValuesRequest*>(
         &_FirmwareSettingsValuesRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 21;
+  static constexpr int kIndexInFileMessages = 26;
   friend void swap(FirmwareSettingsValuesRequest& a, FirmwareSettingsValuesRequest& b) { a.Swap(&b); }
   inline void Swap(FirmwareSettingsValuesRequest* other) {
     if (other == this) return;
@@ -4263,7 +5177,7 @@ class FirmwareSettingsValuesReply final : public ::google::protobuf::Message
     return reinterpret_cast<const FirmwareSettingsValuesReply*>(
         &_FirmwareSettingsValuesReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 22;
+  static constexpr int kIndexInFileMessages = 27;
   friend void swap(FirmwareSettingsValuesReply& a, FirmwareSettingsValuesReply& b) { a.Swap(&b); }
   inline void Swap(FirmwareSettingsValuesReply* other) {
     if (other == this) return;
@@ -4469,7 +5383,7 @@ class FirmwareSettingsSchemaRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const FirmwareSettingsSchemaRequest*>(
         &_FirmwareSettingsSchemaRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 19;
+  static constexpr int kIndexInFileMessages = 24;
   friend void swap(FirmwareSettingsSchemaRequest& a, FirmwareSettingsSchemaRequest& b) { a.Swap(&b); }
   inline void Swap(FirmwareSettingsSchemaRequest* other) {
     if (other == this) return;
@@ -4675,7 +5589,7 @@ class FirmwareSettingsSchemaReply final : public ::google::protobuf::Message
     return reinterpret_cast<const FirmwareSettingsSchemaReply*>(
         &_FirmwareSettingsSchemaReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 20;
+  static constexpr int kIndexInFileMessages = 25;
   friend void swap(FirmwareSettingsSchemaReply& a, FirmwareSettingsSchemaReply& b) { a.Swap(&b); }
   inline void Swap(FirmwareSettingsSchemaReply* other) {
     if (other == this) return;
@@ -4818,6 +5732,236 @@ class FirmwareSettingsSchemaReply final : public ::google::protobuf::Message
                           const FirmwareSettingsSchemaReply& from_msg);
     ::google::protobuf::internal::ArenaStringPtr schemajson_;
     int confirm_;
+    mutable ::google::protobuf::internal::CachedSize _cached_size_;
+    PROTOBUF_TSAN_DECLARE_MEMBER
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_api_2eproto;
+};
+// -------------------------------------------------------------------
+
+class EmergencyBroadcastMessage final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:EmergencyBroadcastMessage) */ {
+ public:
+  inline EmergencyBroadcastMessage() : EmergencyBroadcastMessage(nullptr) {}
+  ~EmergencyBroadcastMessage() PROTOBUF_FINAL;
+  template <typename = void>
+  explicit PROTOBUF_CONSTEXPR EmergencyBroadcastMessage(
+      ::google::protobuf::internal::ConstantInitialized);
+
+  inline EmergencyBroadcastMessage(const EmergencyBroadcastMessage& from) : EmergencyBroadcastMessage(nullptr, from) {}
+  inline EmergencyBroadcastMessage(EmergencyBroadcastMessage&& from) noexcept
+      : EmergencyBroadcastMessage(nullptr, std::move(from)) {}
+  inline EmergencyBroadcastMessage& operator=(const EmergencyBroadcastMessage& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline EmergencyBroadcastMessage& operator=(EmergencyBroadcastMessage&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetArena() == from.GetArena()
+#ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetArena() != nullptr
+#endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
+  }
+  inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields()
+      ABSL_ATTRIBUTE_LIFETIME_BOUND {
+    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
+  }
+
+  static const ::google::protobuf::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::google::protobuf::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::google::protobuf::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const EmergencyBroadcastMessage& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const EmergencyBroadcastMessage* internal_default_instance() {
+    return reinterpret_cast<const EmergencyBroadcastMessage*>(
+        &_EmergencyBroadcastMessage_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages = 23;
+  friend void swap(EmergencyBroadcastMessage& a, EmergencyBroadcastMessage& b) { a.Swap(&b); }
+  inline void Swap(EmergencyBroadcastMessage* other) {
+    if (other == this) return;
+#ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() != nullptr && GetArena() == other->GetArena()) {
+#else   // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetArena() == other->GetArena()) {
+#endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::google::protobuf::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(EmergencyBroadcastMessage* other) {
+    if (other == this) return;
+    ABSL_DCHECK(GetArena() == other->GetArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  EmergencyBroadcastMessage* New(::google::protobuf::Arena* arena = nullptr) const PROTOBUF_FINAL {
+    return ::google::protobuf::Message::DefaultConstruct<EmergencyBroadcastMessage>(arena);
+  }
+  using ::google::protobuf::Message::CopyFrom;
+  void CopyFrom(const EmergencyBroadcastMessage& from);
+  using ::google::protobuf::Message::MergeFrom;
+  void MergeFrom(const EmergencyBroadcastMessage& from) { EmergencyBroadcastMessage::MergeImpl(*this, from); }
+
+  private:
+  static void MergeImpl(
+      ::google::protobuf::MessageLite& to_msg,
+      const ::google::protobuf::MessageLite& from_msg);
+
+  public:
+  bool IsInitialized() const {
+    return true;
+  }
+  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
+  #if defined(PROTOBUF_CUSTOM_VTABLE)
+  private:
+  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
+  static ::uint8_t* _InternalSerialize(
+      const MessageLite& msg, ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream);
+
+  public:
+  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const {
+    return _InternalSerialize(*this, target, stream);
+  }
+  #else   // PROTOBUF_CUSTOM_VTABLE
+  ::size_t ByteSizeLong() const final;
+  ::uint8_t* _InternalSerialize(
+      ::uint8_t* target,
+      ::google::protobuf::io::EpsCopyOutputStream* stream) const final;
+  #endif  // PROTOBUF_CUSTOM_VTABLE
+  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::google::protobuf::Arena* arena);
+  void SharedDtor();
+  void InternalSwap(EmergencyBroadcastMessage* other);
+ private:
+  friend class ::google::protobuf::internal::AnyMetadata;
+  static ::absl::string_view FullMessageName() { return "EmergencyBroadcastMessage"; }
+
+ protected:
+  explicit EmergencyBroadcastMessage(::google::protobuf::Arena* arena);
+  EmergencyBroadcastMessage(::google::protobuf::Arena* arena, const EmergencyBroadcastMessage& from);
+  EmergencyBroadcastMessage(::google::protobuf::Arena* arena, EmergencyBroadcastMessage&& from) noexcept
+      : EmergencyBroadcastMessage(arena) {
+    *this = ::std::move(from);
+  }
+  const ::google::protobuf::Message::ClassData* GetClassData() const PROTOBUF_FINAL;
+  static const ::google::protobuf::Message::ClassDataFull _class_data_;
+
+ public:
+  ::google::protobuf::Metadata GetMetadata() const;
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+  enum : int {
+    kSoftwareIdFieldNumber = 2,
+    kTimestampFieldNumber = 1,
+    kDeviceIdFieldNumber = 3,
+    kCommandFieldNumber = 4,
+  };
+  // string softwareId = 2;
+  void clear_softwareid() ;
+  const std::string& softwareid() const;
+  template <typename Arg_ = const std::string&, typename... Args_>
+  void set_softwareid(Arg_&& arg, Args_... args);
+  std::string* mutable_softwareid();
+  PROTOBUF_NODISCARD std::string* release_softwareid();
+  void set_allocated_softwareid(std::string* value);
+
+  private:
+  const std::string& _internal_softwareid() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_softwareid(
+      const std::string& value);
+  std::string* _internal_mutable_softwareid();
+
+  public:
+  // uint64 timestamp = 1;
+  void clear_timestamp() ;
+  ::uint64_t timestamp() const;
+  void set_timestamp(::uint64_t value);
+
+  private:
+  ::uint64_t _internal_timestamp() const;
+  void _internal_set_timestamp(::uint64_t value);
+
+  public:
+  // uint32 deviceId = 3;
+  void clear_deviceid() ;
+  ::uint32_t deviceid() const;
+  void set_deviceid(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_deviceid() const;
+  void _internal_set_deviceid(::uint32_t value);
+
+  public:
+  // .EmergencyCommandType command = 4;
+  void clear_command() ;
+  ::EmergencyCommandType command() const;
+  void set_command(::EmergencyCommandType value);
+
+  private:
+  ::EmergencyCommandType _internal_command() const;
+  void _internal_set_command(::EmergencyCommandType value);
+
+  public:
+  // @@protoc_insertion_point(class_scope:EmergencyBroadcastMessage)
+ private:
+  class _Internal;
+  friend class ::google::protobuf::internal::TcParser;
+  static const ::google::protobuf::internal::TcParseTable<
+      2, 4, 0,
+      44, 2>
+      _table_;
+
+  static constexpr const void* _raw_default_instance_ =
+      &_EmergencyBroadcastMessage_default_instance_;
+
+  friend class ::google::protobuf::MessageLite;
+  friend class ::google::protobuf::Arena;
+  template <typename T>
+  friend class ::google::protobuf::Arena::InternalHelper;
+  using InternalArenaConstructable_ = void;
+  using DestructorSkippable_ = void;
+  struct Impl_ {
+    inline explicit constexpr Impl_(
+        ::google::protobuf::internal::ConstantInitialized) noexcept;
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena);
+    inline explicit Impl_(::google::protobuf::internal::InternalVisibility visibility,
+                          ::google::protobuf::Arena* arena, const Impl_& from,
+                          const EmergencyBroadcastMessage& from_msg);
+    ::google::protobuf::internal::ArenaStringPtr softwareid_;
+    ::uint64_t timestamp_;
+    ::uint32_t deviceid_;
+    int command_;
     mutable ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -5287,7 +6431,7 @@ class DeviceRootFSUpdateRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const DeviceRootFSUpdateRequest*>(
         &_DeviceRootFSUpdateRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 11;
+  static constexpr int kIndexInFileMessages = 15;
   friend void swap(DeviceRootFSUpdateRequest& a, DeviceRootFSUpdateRequest& b) { a.Swap(&b); }
   inline void Swap(DeviceRootFSUpdateRequest* other) {
     if (other == this) return;
@@ -5639,7 +6783,7 @@ class DeviceRootFSUpdateReply final : public ::google::protobuf::Message
     return reinterpret_cast<const DeviceRootFSUpdateReply*>(
         &_DeviceRootFSUpdateReply_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 12;
+  static constexpr int kIndexInFileMessages = 16;
   friend void swap(DeviceRootFSUpdateReply& a, DeviceRootFSUpdateReply& b) { a.Swap(&b); }
   inline void Swap(DeviceRootFSUpdateReply* other) {
     if (other == this) return;
@@ -6275,7 +7419,7 @@ class FirmwareUpdateRequest final : public ::google::protobuf::Message
     return reinterpret_cast<const FirmwareUpdateRequest*>(
         &_FirmwareUpdateRequest_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
+  static constexpr int kIndexInFileMessages = 13;
   friend void swap(FirmwareUpdateRequest& a, FirmwareUpdateRequest& b) { a.Swap(&b); }
   inline void Swap(FirmwareUpdateRequest* other) {
     if (other == this) return;
@@ -6370,6 +7514,7 @@ class FirmwareUpdateRequest final : public ::google::protobuf::Message
     kDateFieldNumber = 7,
     kDescriptionFieldNumber = 8,
     kTimestampFieldNumber = 1,
+    kPlatformIdFieldNumber = 9,
   };
   // repeated .FirmwareUpdateRequest.FPGAFirmware firmware = 3;
   int firmware_size() const;
@@ -6494,12 +7639,22 @@ class FirmwareUpdateRequest final : public ::google::protobuf::Message
   void _internal_set_timestamp(::uint32_t value);
 
   public:
+  // uint32 platformId = 9;
+  void clear_platformid() ;
+  ::uint32_t platformid() const;
+  void set_platformid(::uint32_t value);
+
+  private:
+  ::uint32_t _internal_platformid() const;
+  void _internal_set_platformid(::uint32_t value);
+
+  public:
   // @@protoc_insertion_point(class_scope:FirmwareUpdateRequest)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<
-      3, 8, 1,
+      4, 9, 1,
       82, 2>
       _table_;
 
@@ -6528,6 +7683,7 @@ class FirmwareUpdateRequest final : public ::google::protobuf::Message
     ::google::protobuf::internal::ArenaStringPtr date_;
     ::google::protobuf::internal::ArenaStringPtr description_;
     ::uint32_t timestamp_;
+    ::uint32_t platformid_;
     mutable ::google::protobuf::internal::CachedSize _cached_size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
@@ -6591,7 +7747,7 @@ class DeviceInfo final : public ::google::protobuf::Message
     return reinterpret_cast<const DeviceInfo*>(
         &_DeviceInfo_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 17;
+  static constexpr int kIndexInFileMessages = 21;
   friend void swap(DeviceInfo& a, DeviceInfo& b) { a.Swap(&b); }
   inline void Swap(DeviceInfo* other) {
     if (other == this) return;
@@ -6898,7 +8054,7 @@ class DiscoverBroadcastMessage final : public ::google::protobuf::Message
     return reinterpret_cast<const DiscoverBroadcastMessage*>(
         &_DiscoverBroadcastMessage_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 18;
+  static constexpr int kIndexInFileMessages = 22;
   friend void swap(DiscoverBroadcastMessage& a, DiscoverBroadcastMessage& b) { a.Swap(&b); }
   inline void Swap(DiscoverBroadcastMessage* other) {
     if (other == this) return;
@@ -7744,6 +8900,404 @@ inline void DisconnectReply::_internal_set_status(::DisconnectReplyStatus value)
 
 // -------------------------------------------------------------------
 
+// SetDeviceIpRequest
+
+// uint32 timestamp = 1;
+inline void SetDeviceIpRequest::clear_timestamp() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_ = 0u;
+}
+inline ::uint32_t SetDeviceIpRequest::timestamp() const {
+  // @@protoc_insertion_point(field_get:SetDeviceIpRequest.timestamp)
+  return _internal_timestamp();
+}
+inline void SetDeviceIpRequest::set_timestamp(::uint32_t value) {
+  _internal_set_timestamp(value);
+  // @@protoc_insertion_point(field_set:SetDeviceIpRequest.timestamp)
+}
+inline ::uint32_t SetDeviceIpRequest::_internal_timestamp() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.timestamp_;
+}
+inline void SetDeviceIpRequest::_internal_set_timestamp(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_ = value;
+}
+
+// string softwareId = 2;
+inline void SetDeviceIpRequest::clear_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.ClearToEmpty();
+}
+inline const std::string& SetDeviceIpRequest::softwareid() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:SetDeviceIpRequest.softwareId)
+  return _internal_softwareid();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SetDeviceIpRequest::set_softwareid(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:SetDeviceIpRequest.softwareId)
+}
+inline std::string* SetDeviceIpRequest::mutable_softwareid() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_softwareid();
+  // @@protoc_insertion_point(field_mutable:SetDeviceIpRequest.softwareId)
+  return _s;
+}
+inline const std::string& SetDeviceIpRequest::_internal_softwareid() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.softwareid_.Get();
+}
+inline void SetDeviceIpRequest::_internal_set_softwareid(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.Set(value, GetArena());
+}
+inline std::string* SetDeviceIpRequest::_internal_mutable_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.softwareid_.Mutable( GetArena());
+}
+inline std::string* SetDeviceIpRequest::release_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:SetDeviceIpRequest.softwareId)
+  return _impl_.softwareid_.Release();
+}
+inline void SetDeviceIpRequest::set_allocated_softwareid(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.SetAllocated(value, GetArena());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.softwareid_.IsDefault()) {
+          _impl_.softwareid_.Set("", GetArena());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SetDeviceIpRequest.softwareId)
+}
+
+// string ip4 = 3;
+inline void SetDeviceIpRequest::clear_ip4() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ip4_.ClearToEmpty();
+}
+inline const std::string& SetDeviceIpRequest::ip4() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:SetDeviceIpRequest.ip4)
+  return _internal_ip4();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SetDeviceIpRequest::set_ip4(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ip4_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:SetDeviceIpRequest.ip4)
+}
+inline std::string* SetDeviceIpRequest::mutable_ip4() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_ip4();
+  // @@protoc_insertion_point(field_mutable:SetDeviceIpRequest.ip4)
+  return _s;
+}
+inline const std::string& SetDeviceIpRequest::_internal_ip4() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.ip4_.Get();
+}
+inline void SetDeviceIpRequest::_internal_set_ip4(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ip4_.Set(value, GetArena());
+}
+inline std::string* SetDeviceIpRequest::_internal_mutable_ip4() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.ip4_.Mutable( GetArena());
+}
+inline std::string* SetDeviceIpRequest::release_ip4() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:SetDeviceIpRequest.ip4)
+  return _impl_.ip4_.Release();
+}
+inline void SetDeviceIpRequest::set_allocated_ip4(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.ip4_.SetAllocated(value, GetArena());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.ip4_.IsDefault()) {
+          _impl_.ip4_.Set("", GetArena());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SetDeviceIpRequest.ip4)
+}
+
+// string gateway = 4;
+inline void SetDeviceIpRequest::clear_gateway() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gateway_.ClearToEmpty();
+}
+inline const std::string& SetDeviceIpRequest::gateway() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:SetDeviceIpRequest.gateway)
+  return _internal_gateway();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SetDeviceIpRequest::set_gateway(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gateway_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:SetDeviceIpRequest.gateway)
+}
+inline std::string* SetDeviceIpRequest::mutable_gateway() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_gateway();
+  // @@protoc_insertion_point(field_mutable:SetDeviceIpRequest.gateway)
+  return _s;
+}
+inline const std::string& SetDeviceIpRequest::_internal_gateway() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.gateway_.Get();
+}
+inline void SetDeviceIpRequest::_internal_set_gateway(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gateway_.Set(value, GetArena());
+}
+inline std::string* SetDeviceIpRequest::_internal_mutable_gateway() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.gateway_.Mutable( GetArena());
+}
+inline std::string* SetDeviceIpRequest::release_gateway() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:SetDeviceIpRequest.gateway)
+  return _impl_.gateway_.Release();
+}
+inline void SetDeviceIpRequest::set_allocated_gateway(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.gateway_.SetAllocated(value, GetArena());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.gateway_.IsDefault()) {
+          _impl_.gateway_.Set("", GetArena());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SetDeviceIpRequest.gateway)
+}
+
+// string subnetMask = 5;
+inline void SetDeviceIpRequest::clear_subnetmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.subnetmask_.ClearToEmpty();
+}
+inline const std::string& SetDeviceIpRequest::subnetmask() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:SetDeviceIpRequest.subnetMask)
+  return _internal_subnetmask();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SetDeviceIpRequest::set_subnetmask(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.subnetmask_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:SetDeviceIpRequest.subnetMask)
+}
+inline std::string* SetDeviceIpRequest::mutable_subnetmask() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_subnetmask();
+  // @@protoc_insertion_point(field_mutable:SetDeviceIpRequest.subnetMask)
+  return _s;
+}
+inline const std::string& SetDeviceIpRequest::_internal_subnetmask() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.subnetmask_.Get();
+}
+inline void SetDeviceIpRequest::_internal_set_subnetmask(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.subnetmask_.Set(value, GetArena());
+}
+inline std::string* SetDeviceIpRequest::_internal_mutable_subnetmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.subnetmask_.Mutable( GetArena());
+}
+inline std::string* SetDeviceIpRequest::release_subnetmask() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:SetDeviceIpRequest.subnetMask)
+  return _impl_.subnetmask_.Release();
+}
+inline void SetDeviceIpRequest::set_allocated_subnetmask(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.subnetmask_.SetAllocated(value, GetArena());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.subnetmask_.IsDefault()) {
+          _impl_.subnetmask_.Set("", GetArena());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SetDeviceIpRequest.subnetMask)
+}
+
+// -------------------------------------------------------------------
+
+// SetDeviceIpReply
+
+// .ConfirmType confirm = 1;
+inline void SetDeviceIpReply::clear_confirm() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.confirm_ = 0;
+}
+inline ::ConfirmType SetDeviceIpReply::confirm() const {
+  // @@protoc_insertion_point(field_get:SetDeviceIpReply.confirm)
+  return _internal_confirm();
+}
+inline void SetDeviceIpReply::set_confirm(::ConfirmType value) {
+  _internal_set_confirm(value);
+  // @@protoc_insertion_point(field_set:SetDeviceIpReply.confirm)
+}
+inline ::ConfirmType SetDeviceIpReply::_internal_confirm() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::ConfirmType>(_impl_.confirm_);
+}
+inline void SetDeviceIpReply::_internal_set_confirm(::ConfirmType value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.confirm_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// SetFactoryParametersRequest
+
+// uint32 timestamp = 1;
+inline void SetFactoryParametersRequest::clear_timestamp() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_ = 0u;
+}
+inline ::uint32_t SetFactoryParametersRequest::timestamp() const {
+  // @@protoc_insertion_point(field_get:SetFactoryParametersRequest.timestamp)
+  return _internal_timestamp();
+}
+inline void SetFactoryParametersRequest::set_timestamp(::uint32_t value) {
+  _internal_set_timestamp(value);
+  // @@protoc_insertion_point(field_set:SetFactoryParametersRequest.timestamp)
+}
+inline ::uint32_t SetFactoryParametersRequest::_internal_timestamp() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.timestamp_;
+}
+inline void SetFactoryParametersRequest::_internal_set_timestamp(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_ = value;
+}
+
+// string softwareId = 2;
+inline void SetFactoryParametersRequest::clear_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.ClearToEmpty();
+}
+inline const std::string& SetFactoryParametersRequest::softwareid() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:SetFactoryParametersRequest.softwareId)
+  return _internal_softwareid();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void SetFactoryParametersRequest::set_softwareid(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:SetFactoryParametersRequest.softwareId)
+}
+inline std::string* SetFactoryParametersRequest::mutable_softwareid() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_softwareid();
+  // @@protoc_insertion_point(field_mutable:SetFactoryParametersRequest.softwareId)
+  return _s;
+}
+inline const std::string& SetFactoryParametersRequest::_internal_softwareid() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.softwareid_.Get();
+}
+inline void SetFactoryParametersRequest::_internal_set_softwareid(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.Set(value, GetArena());
+}
+inline std::string* SetFactoryParametersRequest::_internal_mutable_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.softwareid_.Mutable( GetArena());
+}
+inline std::string* SetFactoryParametersRequest::release_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:SetFactoryParametersRequest.softwareId)
+  return _impl_.softwareid_.Release();
+}
+inline void SetFactoryParametersRequest::set_allocated_softwareid(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.SetAllocated(value, GetArena());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.softwareid_.IsDefault()) {
+          _impl_.softwareid_.Set("", GetArena());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:SetFactoryParametersRequest.softwareId)
+}
+
+// uint32 serialNumber = 3;
+inline void SetFactoryParametersRequest::clear_serialnumber() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.serialnumber_ = 0u;
+}
+inline ::uint32_t SetFactoryParametersRequest::serialnumber() const {
+  // @@protoc_insertion_point(field_get:SetFactoryParametersRequest.serialNumber)
+  return _internal_serialnumber();
+}
+inline void SetFactoryParametersRequest::set_serialnumber(::uint32_t value) {
+  _internal_set_serialnumber(value);
+  // @@protoc_insertion_point(field_set:SetFactoryParametersRequest.serialNumber)
+}
+inline ::uint32_t SetFactoryParametersRequest::_internal_serialnumber() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.serialnumber_;
+}
+inline void SetFactoryParametersRequest::_internal_set_serialnumber(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.serialnumber_ = value;
+}
+
+// uint32 platformId = 4;
+inline void SetFactoryParametersRequest::clear_platformid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.platformid_ = 0u;
+}
+inline ::uint32_t SetFactoryParametersRequest::platformid() const {
+  // @@protoc_insertion_point(field_get:SetFactoryParametersRequest.platformId)
+  return _internal_platformid();
+}
+inline void SetFactoryParametersRequest::set_platformid(::uint32_t value) {
+  _internal_set_platformid(value);
+  // @@protoc_insertion_point(field_set:SetFactoryParametersRequest.platformId)
+}
+inline ::uint32_t SetFactoryParametersRequest::_internal_platformid() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.platformid_;
+}
+inline void SetFactoryParametersRequest::_internal_set_platformid(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.platformid_ = value;
+}
+
+// -------------------------------------------------------------------
+
+// SetFactoryParametersReply
+
+// .ConfirmType confirm = 1;
+inline void SetFactoryParametersReply::clear_confirm() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.confirm_ = 0;
+}
+inline ::ConfirmType SetFactoryParametersReply::confirm() const {
+  // @@protoc_insertion_point(field_get:SetFactoryParametersReply.confirm)
+  return _internal_confirm();
+}
+inline void SetFactoryParametersReply::set_confirm(::ConfirmType value) {
+  _internal_set_confirm(value);
+  // @@protoc_insertion_point(field_set:SetFactoryParametersReply.confirm)
+}
+inline ::ConfirmType SetFactoryParametersReply::_internal_confirm() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::ConfirmType>(_impl_.confirm_);
+}
+inline void SetFactoryParametersReply::_internal_set_confirm(::ConfirmType value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.confirm_ = value;
+}
+
+// -------------------------------------------------------------------
+
 // FirmwareUpdateRequest_FPGAFirmware
 
 // bytes fpga_payload = 1;
@@ -8319,6 +9873,28 @@ inline void FirmwareUpdateRequest::set_allocated_description(std::string* value)
         }
   #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   // @@protoc_insertion_point(field_set_allocated:FirmwareUpdateRequest.description)
+}
+
+// uint32 platformId = 9;
+inline void FirmwareUpdateRequest::clear_platformid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.platformid_ = 0u;
+}
+inline ::uint32_t FirmwareUpdateRequest::platformid() const {
+  // @@protoc_insertion_point(field_get:FirmwareUpdateRequest.platformId)
+  return _internal_platformid();
+}
+inline void FirmwareUpdateRequest::set_platformid(::uint32_t value) {
+  _internal_set_platformid(value);
+  // @@protoc_insertion_point(field_set:FirmwareUpdateRequest.platformId)
+}
+inline ::uint32_t FirmwareUpdateRequest::_internal_platformid() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.platformid_;
+}
+inline void FirmwareUpdateRequest::_internal_set_platformid(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.platformid_ = value;
 }
 
 // -------------------------------------------------------------------
@@ -9946,6 +11522,126 @@ inline void DiscoverBroadcastMessage::set_allocated_device_info(::DeviceInfo* va
 
 // -------------------------------------------------------------------
 
+// EmergencyBroadcastMessage
+
+// uint64 timestamp = 1;
+inline void EmergencyBroadcastMessage::clear_timestamp() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_ = ::uint64_t{0u};
+}
+inline ::uint64_t EmergencyBroadcastMessage::timestamp() const {
+  // @@protoc_insertion_point(field_get:EmergencyBroadcastMessage.timestamp)
+  return _internal_timestamp();
+}
+inline void EmergencyBroadcastMessage::set_timestamp(::uint64_t value) {
+  _internal_set_timestamp(value);
+  // @@protoc_insertion_point(field_set:EmergencyBroadcastMessage.timestamp)
+}
+inline ::uint64_t EmergencyBroadcastMessage::_internal_timestamp() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.timestamp_;
+}
+inline void EmergencyBroadcastMessage::_internal_set_timestamp(::uint64_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.timestamp_ = value;
+}
+
+// string softwareId = 2;
+inline void EmergencyBroadcastMessage::clear_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.ClearToEmpty();
+}
+inline const std::string& EmergencyBroadcastMessage::softwareid() const
+    ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  // @@protoc_insertion_point(field_get:EmergencyBroadcastMessage.softwareId)
+  return _internal_softwareid();
+}
+template <typename Arg_, typename... Args_>
+inline PROTOBUF_ALWAYS_INLINE void EmergencyBroadcastMessage::set_softwareid(Arg_&& arg,
+                                                     Args_... args) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
+  // @@protoc_insertion_point(field_set:EmergencyBroadcastMessage.softwareId)
+}
+inline std::string* EmergencyBroadcastMessage::mutable_softwareid() ABSL_ATTRIBUTE_LIFETIME_BOUND {
+  std::string* _s = _internal_mutable_softwareid();
+  // @@protoc_insertion_point(field_mutable:EmergencyBroadcastMessage.softwareId)
+  return _s;
+}
+inline const std::string& EmergencyBroadcastMessage::_internal_softwareid() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.softwareid_.Get();
+}
+inline void EmergencyBroadcastMessage::_internal_set_softwareid(const std::string& value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.Set(value, GetArena());
+}
+inline std::string* EmergencyBroadcastMessage::_internal_mutable_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  return _impl_.softwareid_.Mutable( GetArena());
+}
+inline std::string* EmergencyBroadcastMessage::release_softwareid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  // @@protoc_insertion_point(field_release:EmergencyBroadcastMessage.softwareId)
+  return _impl_.softwareid_.Release();
+}
+inline void EmergencyBroadcastMessage::set_allocated_softwareid(std::string* value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.softwareid_.SetAllocated(value, GetArena());
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+        if (_impl_.softwareid_.IsDefault()) {
+          _impl_.softwareid_.Set("", GetArena());
+        }
+  #endif  // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:EmergencyBroadcastMessage.softwareId)
+}
+
+// uint32 deviceId = 3;
+inline void EmergencyBroadcastMessage::clear_deviceid() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deviceid_ = 0u;
+}
+inline ::uint32_t EmergencyBroadcastMessage::deviceid() const {
+  // @@protoc_insertion_point(field_get:EmergencyBroadcastMessage.deviceId)
+  return _internal_deviceid();
+}
+inline void EmergencyBroadcastMessage::set_deviceid(::uint32_t value) {
+  _internal_set_deviceid(value);
+  // @@protoc_insertion_point(field_set:EmergencyBroadcastMessage.deviceId)
+}
+inline ::uint32_t EmergencyBroadcastMessage::_internal_deviceid() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return _impl_.deviceid_;
+}
+inline void EmergencyBroadcastMessage::_internal_set_deviceid(::uint32_t value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.deviceid_ = value;
+}
+
+// .EmergencyCommandType command = 4;
+inline void EmergencyBroadcastMessage::clear_command() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.command_ = 0;
+}
+inline ::EmergencyCommandType EmergencyBroadcastMessage::command() const {
+  // @@protoc_insertion_point(field_get:EmergencyBroadcastMessage.command)
+  return _internal_command();
+}
+inline void EmergencyBroadcastMessage::set_command(::EmergencyCommandType value) {
+  _internal_set_command(value);
+  // @@protoc_insertion_point(field_set:EmergencyBroadcastMessage.command)
+}
+inline ::EmergencyCommandType EmergencyBroadcastMessage::_internal_command() const {
+  ::google::protobuf::internal::TSanRead(&_impl_);
+  return static_cast<::EmergencyCommandType>(_impl_.command_);
+}
+inline void EmergencyBroadcastMessage::_internal_set_command(::EmergencyCommandType value) {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  _impl_.command_ = value;
+}
+
+// -------------------------------------------------------------------
+
 // FirmwareSettingsSchemaRequest
 
 // uint32 timestamp = 1;
@@ -10761,6 +12457,12 @@ struct is_proto_enum<::RootFSUpdateType> : std::true_type {};
 template <>
 inline const EnumDescriptor* GetEnumDescriptor<::RootFSUpdateType>() {
   return ::RootFSUpdateType_descriptor();
+}
+template <>
+struct is_proto_enum<::EmergencyCommandType> : std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor<::EmergencyCommandType>() {
+  return ::EmergencyCommandType_descriptor();
 }
 
 }  // namespace protobuf

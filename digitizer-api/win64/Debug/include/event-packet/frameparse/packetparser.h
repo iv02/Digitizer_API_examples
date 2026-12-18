@@ -91,6 +91,22 @@ concept KnownSizeStructure = requires(T t) {
 };
 
 template <typename T>
+concept KnownSizeWithoutPaddingStructure = requires(T t) {
+    requires has_field<T, &T::deviceId, quint32>;
+    requires has_field<T, &T::packetType, EventPacketType>;
+    requires has_field<T, &T::checksum, quint16>;
+
+    requires has_field<T, &T::arrayLength, quint32>;
+    requires has_no_padding_length_field<T>;
+    requires has_no_signature_field<T>;
+
+    { t.deserialize(std::declval<const QByteArrayView &>()) } -> std::same_as<void>;
+    { t.arrayLengthOffset() } -> std::same_as<quint32>;
+    { t.fixedPartSize() } -> std::same_as<quint32>;
+    { t.arrayItemSize() } -> std::same_as<quint32>;
+};
+
+template <typename T>
 concept UnknownSizeStructure = requires(T t) {
     requires has_field<T, &T::deviceId, quint32>;
     requires has_field<T, &T::packetType, EventPacketType>;
@@ -131,6 +147,8 @@ template <typename T> class PacketParser final
             return parseFixedSizeFromBuffer(bufferFromOffset);
         else if constexpr (KnownSizeStructure<T>)
             return parseKnownSizeFromBuffer(bufferFromOffset);
+        else if constexpr (KnownSizeWithoutPaddingStructure<T>)
+            return parseKnownSizeWithoutPaddingFromBuffer(bufferFromOffset);
         else if constexpr (UnknownSizeStructure<T>)
             return parseUnknownSizeFromBuffer(bufferFromOffset);
         else
@@ -176,6 +194,41 @@ template <typename T> class PacketParser final
         const auto paddingLength = static_cast<quint32>(readUnaligned<quint16>(data + T::paddingLengthOffset()));
         const auto checksumBytes64 = static_cast<quint64>(T::fixedPartSize()) + static_cast<quint64>(arrayLength) * static_cast<quint64>(T::arrayItemSize());
         const auto totalSize64 = checksumBytes64 + static_cast<quint64>(paddingLength) * sizeof(qint16) + sizeof(quint16);
+        if (totalSize64 > static_cast<quint64>(std::numeric_limits<int>::max()))
+            return std::unexpected(EventError::ParseError);
+
+        const int totalSize = static_cast<int>(totalSize64);
+        if (bufferFromOffset.size() < totalSize)
+            return std::unexpected(EventError::NotEnoughBytes);
+
+        if (verifyChecksum())
+        {
+            const auto expected = calculateChecksum(data, static_cast<int>(checksumBytes64));
+            const auto actual = readUnaligned<quint16>(data + static_cast<int>(checksumBytes64));
+            if (actual != expected)
+                return std::unexpected(EventError::ChecksumMismatch);
+        }
+
+        auto packet = std::make_shared<T>();
+        packet->deserialize(bufferFromOffset.sliced(0, totalSize));
+
+        if (packet->deviceId != m_deviceId)
+            return std::unexpected(EventError::InvalidDeviceId);
+        if (packet->packetType != m_packetType)
+            return std::unexpected(EventError::UnsupportedPacketType);
+
+        return std::make_pair(std::move(packet), totalSize);
+    }
+
+    ParseFromBufferResult parseKnownSizeWithoutPaddingFromBuffer(QByteArrayView bufferFromOffset)
+    {
+        if (bufferFromOffset.size() < static_cast<int>(T::fixedPartSize()))
+            return std::unexpected(EventError::NotEnoughBytes);
+
+        const char *data = bufferFromOffset.constData();
+        const auto arrayLength = readUnaligned<quint32>(data + T::arrayLengthOffset());
+        const auto checksumBytes64 = static_cast<quint64>(T::fixedPartSize()) + static_cast<quint64>(arrayLength) * static_cast<quint64>(T::arrayItemSize());
+        const auto totalSize64 = checksumBytes64 + sizeof(quint16);
         if (totalSize64 > static_cast<quint64>(std::numeric_limits<int>::max()))
             return std::unexpected(EventError::ParseError);
 

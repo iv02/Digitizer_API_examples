@@ -3,6 +3,7 @@
 #include <QThread>
 #include <QtGlobal>
 
+#include <stop_token>
 #include <typeinfo>
 
 namespace client
@@ -37,8 +38,11 @@ template <typename T> class Threaded final : public QObject
         if (!m_thread)
             return;
 
+        m_stopSource.request_stop();
         m_thread->quit();
-        if (!m_thread->wait(waitTimeoutMs))
+        if (m_stopSource.stop_possible())
+            m_thread->wait();
+        else if (!m_thread->wait(waitTimeoutMs))
         {
             qWarning("[SHUTDOWN] Threaded<%s>: wait timed out after %d ms, terminating", typeName, waitTimeoutMs);
             m_thread->terminate();
@@ -86,6 +90,13 @@ template <typename T> class Threaded final : public QObject
         return m_thread;
     }
 
+    [[nodiscard]] std::stop_token cooperativeStopToken()
+    {
+        if (!m_stopSource.stop_possible())
+            m_stopSource = std::stop_source{};
+        return m_stopSource.get_token();
+    }
+
     void start() const
     {
         m_thread->start();
@@ -94,6 +105,7 @@ template <typename T> class Threaded final : public QObject
   private:
     QThread *m_thread{nullptr};
     T *m_object{nullptr};
+    std::stop_source m_stopSource{std::nostopstate};
 };
 
 template <typename T, typename... Args> Threaded<T> make_threaded(Args &&...objectArgs)

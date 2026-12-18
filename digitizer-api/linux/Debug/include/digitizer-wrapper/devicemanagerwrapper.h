@@ -2,14 +2,15 @@
 
 #include "device.h"
 #include "devicemanagerbase.h"
+#include "digitizerinteractor.h"
 #include "packetwrappers/eventdata.h"
 
 #include <QAbstractItemModel>
 #include <QObject>
 #include <QSharedPointer>
 #include <QVariantList>
-#include <functional>
 #include <QVector>
+#include <functional>
 
 #include <api.pb.h>
 
@@ -40,10 +41,16 @@ class DeviceManagerWrapper final : public device::DeviceManagerBase
     ~DeviceManagerWrapper() override;
 
     void initialize() override;
+    [[nodiscard]] digi::DeviceDiagnostics deviceDiagnostics(int64_t id) const;
 
+  signals:
+    void deviceDiagnosticsChanged(int64_t id, const digi::DeviceDiagnostics &diagnostics);
+
+  public:
     void setDataEventCallback(const std::function<void(const network::EventData &)> &callback);
     void setDataBatchCallback(const std::function<void(const QVector<network::EventData> &batch)> &callback);
     void setDeviceDiscoveryCallback(const std::function<void(int64_t deviceId)> &callback);
+    void setTelemetryCallback(const std::function<void(int64_t deviceId, const QJsonDocument &user)> &callback);
 
   public slots:
     QList<QString> deviceHeaderLabels() const;
@@ -51,6 +58,7 @@ class DeviceManagerWrapper final : public device::DeviceManagerBase
 
     bool tryConnectDevice(int64_t);
     bool tryDisconnectDevice(int64_t);
+    bool trySetDeviceIp(int64_t, const QString &ip4, const QString &gateway, const QString &subnetMask);
     bool isDeviceConnected(int64_t) const;
 
     bool tryStartMeasure(int64_t);
@@ -74,12 +82,16 @@ class DeviceManagerWrapper final : public device::DeviceManagerBase
     void onDataReceivedBatch(client::DataSource source, const QSharedPointer<QVector<network::EventData>> &batch) const;
 
   private slots:
+    void onTelemetryReceived(int64_t deviceId, const QJsonDocument &user) const;
     void onDeviceDiscovered(int64_t deviceId);
 
   private:
+    void updateDeviceDiagnostics(int64_t id);
+    std::map<int64_t, digi::DeviceDiagnostics> m_lastDiagnostics;
     std::function<void(const network::EventData &)> m_dataEventCallback;
     std::function<void(const QVector<network::EventData> &batch)> m_dataBatchCallback;
     std::function<void(int64_t deviceId)> m_deviceDiscoveryCallback;
+    std::function<void(int64_t deviceId, const QJsonDocument &user)> m_telemetryCallback;
 };
 
 } // namespace device

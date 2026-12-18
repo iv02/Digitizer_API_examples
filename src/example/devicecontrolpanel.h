@@ -30,8 +30,7 @@ class DeviceControlPanel : public QWidget
 
   signals:
     void deviceSelectionChanged(int64_t deviceId);
-    void deviceConnected(int64_t deviceId);
-    void configurationApplied();
+    void settingsUpdated(int64_t deviceId);
 
   private slots:
     void onDeviceDiscovered(int64_t deviceId);
@@ -42,6 +41,10 @@ class DeviceControlPanel : public QWidget
     void onClearLog();
     void onDeviceSelectionChanged();
     void onLogFirmwareSettings();
+    void onSetDeviceIp();
+    void onResetDeviceNetworkSettings();
+    void onShowDiagnostics();
+    void onReadConfigurationFile();
     void onUploadSettings();
     void onDownloadSettings();
     void onConfigDownloadToFile();
@@ -64,7 +67,7 @@ class DeviceControlPanel : public QWidget
     QMenu *m_configMenu;
     QMenu *m_settingsMenu;
     QMenu *m_logMenu;
-    
+
     QAction *m_actionConnectDevice;
     QAction *m_actionDisconnectDevice;
     QAction *m_actionStartMeasure;
@@ -76,4 +79,3 @@ class DeviceControlPanel : public QWidget
     QAction *m_actionConfigUpload;
     QAction *m_actionClearLog;
 };
-

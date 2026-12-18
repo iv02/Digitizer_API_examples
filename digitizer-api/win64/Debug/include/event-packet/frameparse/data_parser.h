@@ -4,6 +4,7 @@
 #include "model/parsed_event.h"
 #include "model/payload_arena.h"
 #include "parsing_mode.h"
+#include "packets/telemetrynetworkpacket.h"
 
 #include <QByteArray>
 #include <QObject>
@@ -19,6 +20,7 @@ class DataParser final : public QObject
 
   signals:
     void parsedEventsReady(const ParsedEventList &events);
+    void telemetryReceived(const network::TelemetryNetworkPacket &packet);
 
   public:
     explicit DataParser(SocketReader *reader, PayloadArena *arena, quint32 expectedDeviceId = 0, ParsingMode parsingMode = ParsingMode::Normal,

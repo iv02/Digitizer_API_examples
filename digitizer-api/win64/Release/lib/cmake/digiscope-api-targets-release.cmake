@@ -45,6 +45,16 @@ set_target_properties(digiscope-api::networker PROPERTIES
 list(APPEND _cmake_import_check_targets digiscope-api::networker )
 list(APPEND _cmake_import_check_files_for_digiscope-api::networker "${_IMPORT_PREFIX}/lib/networker.lib" )
 
+# Import target "digiscope-api::networker_resources_1" for configuration "Release"
+set_property(TARGET digiscope-api::networker_resources_1 APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(digiscope-api::networker_resources_1 PROPERTIES
+  IMPORTED_COMMON_LANGUAGE_RUNTIME_RELEASE ""
+  IMPORTED_OBJECTS_RELEASE "${_IMPORT_PREFIX}/lib/objects-Release/networker_resources_1/mocs_compilation_Release.obj;${_IMPORT_PREFIX}/lib/objects-Release/networker_resources_1/qrc_telemetry_payload.obj"
+  )
+
+list(APPEND _cmake_import_check_targets digiscope-api::networker_resources_1 )
+list(APPEND _cmake_import_check_files_for_digiscope-api::networker_resources_1 "${_IMPORT_PREFIX}/lib/objects-Release/networker_resources_1/mocs_compilation_Release.obj;${_IMPORT_PREFIX}/lib/objects-Release/networker_resources_1/qrc_telemetry_payload.obj" )
+
 # Import target "digiscope-api::configuration-io" for configuration "Release"
 set_property(TARGET digiscope-api::configuration-io APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(digiscope-api::configuration-io PROPERTIES
@@ -74,6 +84,16 @@ set_target_properties(digiscope-api::digitizer-wrapper PROPERTIES
 
 list(APPEND _cmake_import_check_targets digiscope-api::digitizer-wrapper )
 list(APPEND _cmake_import_check_files_for_digiscope-api::digitizer-wrapper "${_IMPORT_PREFIX}/lib/digitizer-wrapper.lib" )
+
+# Import target "digiscope-api::digitizer-labview" for configuration "Release"
+set_property(TARGET digiscope-api::digitizer-labview APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(digiscope-api::digitizer-labview PROPERTIES
+  IMPORTED_IMPLIB_RELEASE "${_IMPORT_PREFIX}/labview/digitizer-labview.lib"
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/labview/digitizer-labview.dll"
+  )
+
+list(APPEND _cmake_import_check_targets digiscope-api::digitizer-labview )
+list(APPEND _cmake_import_check_files_for_digiscope-api::digitizer-labview "${_IMPORT_PREFIX}/labview/digitizer-labview.lib" "${_IMPORT_PREFIX}/labview/digitizer-labview.dll" )
 
 # Commands beyond this point should not need to know the version.
 set(CMAKE_IMPORT_FILE_VERSION)

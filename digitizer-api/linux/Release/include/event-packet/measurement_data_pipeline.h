@@ -3,6 +3,8 @@
 #include "model/event_group.h"
 #include "parsing_mode.h"
 
+#include "frameparse/packets/telemetrynetworkpacket.h"
+
 #include <QObject>
 #include <QPointer>
 #include <QTcpSocket>
@@ -25,6 +27,7 @@ class MeasurementDataPipeline final : public QObject
     Q_OBJECT
 
   signals:
+    void telemetryReceived(const network::TelemetryNetworkPacket &packet) const;
     void eventGroupsReady(const std::vector<EventGroup> &groups);
 
   public:
@@ -35,6 +38,7 @@ class MeasurementDataPipeline final : public QObject
     MeasurementDataPipeline &operator=(const MeasurementDataPipeline &) = delete;
 
     void processData(QTcpSocket *socket);
+    void prepareMeasurement();
 
   private:
     std::unique_ptr<PayloadArena> m_arena;

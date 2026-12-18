@@ -1,0 +1,14 @@
+<VI _name="Acquire builder.vi" description="">
+  <Control _name="VI path" type="path" value="" outputs="value:100.value" uid="100" uid_parent="root"/>
+  <Constant _name="Class" type="string" value="CallLibrary" outputs="value:110.value" uid="110" uid_parent="root"/>
+  <Constant _name="Diagram" type="uint16{FP,BD,Other}" value="BD" outputs="value:120.value" uid="120" uid_parent="root"/>
+  <Node _name="Open VI Reference" inputs="application reference (local):,vi path:100.value,options:,error in (no error):,type specifier VI Refnum (for type only):,password (&quot;&quot;):" outputs="vi reference:130.vi reference,error out:130.error out" uid="130" uid_parent="root"/>
+  <Call target="Traverse for GObjects.vi" inputs="Traverse Target:120.value,Other Refnum:,Traverse Generated Code (F):,error in (no error):130.error out,Class Name:110.value,VI Refnum:130.vi reference" outputs="dup VI Refnum:,References:140.References,# of Refs:,error out:140.error out" uid="140" uid_parent="root"/>
+  <Node _name="Index Array" inputs="array:140.References,index:" outputs="element:150.element" uid="150" uid_parent="root"/>
+  <Constant _name="CallLibrary class" type="ref{LV.CallLibrary}" value="0" outputs="value:160.value" uid="160" uid_parent="root"/>
+  <Node _name="To More Specific Class" inputs="reference:150.element,error in:140.error out,target class:160.value" outputs="specific class reference:170.specific class reference,error out:170.error out" uid="170" uid_parent="root"/>
+  <Node _name="Property Node" fields="read+Parameter Info" type="{LV.CallLibrary}" inputs="reference:170.specific class reference,error in (no error):170.error out" outputs="Parameter Info:180.Parameter Info,reference out:,error out:180.error out" uid="180" uid_parent="root"/>
+  <Node _name="To Variant" inputs="anything:180.Parameter Info" outputs="Variant:190.Variant" uid="190" uid_parent="root"/>
+  <Indicator _name="Parameter Info" type="variant" value="" inputs="value:190.Variant" uid="200" uid_parent="root"/>
+  <Indicator _name="error out" type="cluster{bool.status,int32.code,string.source}" value="[false,0,&quot;&quot;]" inputs="value:180.error out" uid="210" uid_parent="root"/>
+</VI>

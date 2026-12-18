@@ -2,11 +2,16 @@
 
 #include "device.h"
 
+#include <QJsonDocument>
 #include <QObject>
-#include <QFuture>
-#include <QPromise>
 #include <QString>
+#include <QThread>
+#include <QUuid>
+#include <future>
+#include <map>
+#include <memory>
 #include <optional>
+#include <utility>
 
 #include <api.pb.h>
 
@@ -16,6 +21,7 @@ class NetworkMediator;
 }
 
 class FirmwareUpdateRequest;
+class SetDeviceIpRequest;
 
 class QThread;
 
@@ -61,18 +67,24 @@ class DeviceManagerBase: public QObject
     void settingsChanged(const uint64_t &id, const QFlags<DeviceStateFlag> &flags, const QVariantList &settings);
 
     //[TO INTERFACE]
+    void telemetryReceived(int64_t deviceId, const QJsonDocument &user) const;
     void firmwareSettingsValidationFailed() const;
     void selectedDeviceChanged(const int64_t &id, const QFlags<DeviceStateFlag> &flags, const QVariantList &settingss);
-    void deviceStateChanged(const int64_t &id, const QFlags<DeviceStateFlag> &flags, const QVariantList &settings);
+    void deviceStateChanged(const int64_t &id, const QFlags<DeviceStateFlag> &flags, const QVariantList &settings,
+                            const QVariantList &errorInfo);
 
     void deviceDetailsOpenRequest(int64_t id);
 
     void firmwareUpdated(int64_t);
     void firmwareUploadFailed();
+    void deviceIpUpdated(int64_t);
+    void deviceIpUpdateFailed();
 
     void deviceDiscovered(int64_t);
     void deviceRebootOrLost(int64_t);
+    void deviceNameChanged(int64_t);
 
+    void firmwareSettingsReplyProcessed(const QUuid &requestId, network::NETWORK_DEVICE_EVENT event, bool success);
     void firmwareSettingsSaved();
     void resetFirmwareSettingsMessage();
     void resetFirmwareSettingsMessageConfirm();
@@ -80,6 +92,7 @@ class DeviceManagerBase: public QObject
     void updateBitResolution(int64_t id, uint16_t bitResolution);
     void measureStatusChanged(int64_t id, bool started);
     void deviceNetworkEventPopup(int64_t id, network::NETWORK_DEVICE_EVENT event, QVariantList parameters);
+    void deviceErrorChanged(int64_t id, uint32_t code, const QString &text);
 
     void disconnectDeviceFinished();
 
@@ -90,11 +103,16 @@ class DeviceManagerBase: public QObject
     virtual void initialize();
     virtual void initializeFirmwareSettingsModelRepository();
 
+    [[nodiscard]] static QString normalizeAlias(const QString &alias, const QString &defaultName);
+    static constexpr qsizetype max_alias_length = 32;
+
   public slots:
     // [DEVICE MANAGEMENT]
     void onDisconnectDevices();
     virtual void connectDevice(int64_t);
     virtual void disconnectDevice(int64_t);
+    void setDeviceIp(int64_t, const SetDeviceIpRequest &);
+    void resetDeviceNetworkSettings(uint32_t deviceId);
     void updateDevice(int64_t, const FirmwareUpdateRequest &);
     void updateDevice(int64_t, const DeviceRootFSUpdateRequest &);
     void resetDevice(int64_t);
@@ -103,6 +121,8 @@ class DeviceManagerBase: public QObject
 
     // [CONNECTIONS]
     [[nodiscard]]QFlags<DeviceStateFlag> stateFlags(int64_t) const;
+    [[nodiscard]] bool isConnectionUnstable(int64_t) const;
+    [[nodiscard]] uint32_t deviceErrorCode(int64_t) const;
     [[nodiscard]] std::optional<uint16_t> getDeviceDataPort(int64_t) const;
 
     // [INFO]
@@ -110,6 +130,10 @@ class DeviceManagerBase: public QObject
     [[nodiscard]] QString getDeviceFPGAFirmware(int64_t) const;
     [[nodiscard]] QString getDeviceArmFirmware(int64_t) const;
     [[nodiscard]] QString getDeviceName(int64_t) const;
+    [[nodiscard]] QString getDeviceDefaultName(int64_t) const;
+    [[nodiscard]] QString getDeviceAlias(int64_t) const;
+    void setDeviceAlias(int64_t id, const QString &alias);
+    void setDeviceAliases(const std::map<int64_t, QString> &aliases);
 
     // [HARDWARE]
     [[nodiscard]] uint16_t getDeviceChannels(int64_t) const;
@@ -168,26 +192,39 @@ class DeviceManagerBase: public QObject
         return invokeInManagerThread<int64_t>([this] { return selectedDeviceId(); });
     }
 
+    QString getDeviceNameSafe(int64_t id) const
+    {
+        return invokeInManagerThread<QString>([this, id] { return getDeviceName(id); });
+    }
+
     template <typename T> T invokeInManagerThread(std::function<T()> method) const
     {
         if (QThread::currentThread() == this->thread())
             return method();
 
-        QPromise<T> promise;
+        auto promise = std::make_shared<std::promise<T>>();
+        auto future = promise->get_future();
 
         QObject *nonConstSelf = const_cast<QObject *>(static_cast<const QObject *>(this));
 
-        QMetaObject::invokeMethod(
+        const bool invoked = QMetaObject::invokeMethod(
             nonConstSelf,
-            [&promise, method] {
-                promise.start();
-                promise.addResult(method());
-                promise.finish();
+            [promise, method = std::move(method)]() mutable {
+                try
+                {
+                    promise->set_value(method());
+                }
+                catch (...)
+                {
+                    promise->set_exception(std::current_exception());
+                }
             },
             Qt::QueuedConnection);
 
-        promise.future().waitForFinished();
-        return promise.future().result();
+        if (!invoked)
+            return T{};
+
+        return future.get();
     }
 };
 

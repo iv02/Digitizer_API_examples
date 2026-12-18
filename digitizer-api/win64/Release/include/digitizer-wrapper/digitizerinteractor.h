@@ -1,14 +1,16 @@
 #pragma once
 
+#include <QJsonDocument>
 #include <QMap>
-#include <QString>
 #include <QSharedPointer>
+#include <QString>
 #include <QVector>
 #include <array>
+#include <cstdint>
+#include <functional>
+#include <memory>
 #include <optional>
 #include <vector>
-#include <memory>
-#include <functional>
 
 class QAbstractTableModel;
 
@@ -16,7 +18,7 @@ namespace network
 {
 class EventPacket;
 struct EventData;
-}
+} // namespace network
 
 namespace digi
 {
@@ -26,7 +28,26 @@ enum class FWType
     Device = 0,
     PHA,
     PSD,
-    WAVEFORM
+    WAVEFORM,
+    Spectrum
+};
+
+enum class DeviceConnectionState
+{
+    Unknown,
+    Disconnected,
+    Connected,
+    Unstable,
+    Lost
+};
+
+struct DeviceDiagnostics
+{
+    DeviceConnectionState connection{DeviceConnectionState::Unknown};
+    uint32_t errorCode{};
+    QString errorText;
+
+    bool operator==(const DeviceDiagnostics &) const = default;
 };
 
 enum class ConfigurationFileStatus
@@ -45,13 +66,7 @@ struct ConfigurationFileResult
     QString message{};
 };
 
-constexpr std::array<const char *, 4> FWTypeName 
-{
-    "Device",
-    "PHA",
-    "PSD", 
-    "WAVEFORM"
-};
+constexpr std::array<const char *, 5> FWTypeName{"Device", "PHA", "PSD", "WAVEFORM", "Spectrum"};
 
 class DigitizerInteractor
 {
@@ -86,6 +101,9 @@ class DigitizerInteractor
      */
     bool disconnectDevice(int64_t id);
 
+    bool setDeviceIp(int64_t id, const QString &ip4, const QString &gateway, const QString &subnetMask);
+    void resetDeviceNetworkSettings(uint32_t deviceId);
+
     /**
      * Checks connection status of a specific device.
      *
@@ -99,7 +117,7 @@ class DigitizerInteractor
     bool isDeviceConnected(int64_t id) const;
 
     /**
-     * Attempts to start measurement on a device. 
+     * Attempts to start measurement on a device.
      * If the attempt is successful, device will start measuring and sending data.
      *
      * @param id Unique 64-bit device identifier
@@ -144,7 +162,7 @@ class DigitizerInteractor
      */
     QList<QString> deviceHeaderLabels() const;
 
-     /**
+    /**
      * Returns a complete snapshot of currently registered devices.
      *
      * The returned map contains:
@@ -350,12 +368,12 @@ class DigitizerInteractor
      *         - true: Value was successfully updated
      *         - false: Update failed (invalid parameters/range/type)
      */
-    bool setSetting(const int64_t &id, const FWType &fwType, const QString &name, const int &column, const QVariant &value) const; 
+    bool setSetting(const int64_t &id, const FWType &fwType, const QString &name, const int &column, const QVariant &value) const;
     bool setSetting(const int64_t &id, const QString &fwTypeName, const QString &name, const int &column, const QVariant &value) const;
 
     /**
      * Sets callback function for receiving single event data.
-     * 
+     *
      * @param callback Function to be called when event data is received:
      *        - eventData: Event data containing info and waveform packets
      * @note The callback is called from the device manager thread
@@ -366,7 +384,7 @@ class DigitizerInteractor
 
     /**
      * Sets callback function for receiving batch event data.
-     * 
+     *
      * @param callback Function to be called when batch event data is received:
      *        - batch: Vector of event data (info and waveform pairs)
      * @note The callback is called from the device manager thread
@@ -377,13 +395,16 @@ class DigitizerInteractor
 
     /**
      * Sets callback function for receiving device discovery notifications.
-     * 
+     *
      * @param callback Function to be called when a device is discovered:
      *        - deviceId: Unique 64-bit device identifier
      * @note The callback is called from the device manager thread
      * @note Setting nullptr disables the callback
      */
     void setDeviceDiscoveryCallback(std::function<void(int64_t deviceId)> callback);
+    [[nodiscard]] DeviceDiagnostics deviceDiagnostics(int64_t deviceId) const;
+    void setDeviceDiagnosticsCallback(std::function<void(int64_t, const DeviceDiagnostics &)> callback);
+    void setTelemetryCallback(std::function<void(int64_t deviceId, const QJsonDocument &user)> callback);
 
   private:
     DigitizerInteractor(const DigitizerInteractor &) = delete;

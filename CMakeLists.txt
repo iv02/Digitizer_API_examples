@@ -1,5 +1,33 @@
 cmake_minimum_required(VERSION 3.16)
+option(DIGITIZER_API_EXAMPLES_BUILD_LABVIEW "Prepare the standalone LabVIEW example component" OFF)
+if(DIGITIZER_API_EXAMPLES_BUILD_LABVIEW)
+    project(digitizer-api-example VERSION 1.0.0 LANGUAGES NONE)
+    add_subdirectory(labview)
+    return()
+endif()
+
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/ccache.cmake")
+if(CMAKE_HOST_WIN32 AND DIGITIZER_API_CCACHE_EXECUTABLE AND POLICY CMP0141)
+    # Select the debug format before the first project() enables MSVC.
+    cmake_policy(SET CMP0141 NEW)
+    set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
+endif()
 project(digitizer-api-example VERSION 1.0.0)
+
+if(CMAKE_HOST_WIN32 AND MSVC AND DIGITIZER_API_CCACHE_EXECUTABLE)
+    # Also handle old CMake caches and parents using the legacy debug flags.
+    # ccache cannot cache the shared compiler PDB produced by /Zi or /ZI.
+    foreach(_digitizer_examples_lang IN ITEMS C CXX)
+        foreach(_digitizer_examples_config IN ITEMS DEBUG RELWITHDEBINFO)
+            set(_digitizer_examples_flags "CMAKE_${_digitizer_examples_lang}_FLAGS_${_digitizer_examples_config}")
+            string(REGEX REPLACE "(^|[ \t])[-/]Z[iI]([ \t]|$)" "\\1/Z7\\2"
+                ${_digitizer_examples_flags} "${${_digitizer_examples_flags}}")
+        endforeach()
+    endforeach()
+    unset(_digitizer_examples_flags)
+    unset(_digitizer_examples_config)
+    unset(_digitizer_examples_lang)
+endif()
 
 include(FetchContent)
 
